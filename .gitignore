@@ -1,0 +1,10 @@
+# Exclude raw Hostinger backups, SQL dumps, archives, and secrets from Git
+legacy-raw/
+*.zip
+*.tar.gz
+*.sql
+*.sql.gz
+*.env
+*secrets*
+.DS_Store
+Thumbs.db

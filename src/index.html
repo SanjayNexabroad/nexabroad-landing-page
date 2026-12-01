@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexabroad | Better Education Decisions. Stronger Institutions.</title>
+  <meta name="description" content="Nexabroad is a B2B Education Intelligence, Training & Workflow Solutions company serving Study-Abroad Consultancies and K-12 Schools." />
+  <link rel="canonical" href="https://nexabroad.com/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function(){try{var t=localStorage.getItem('nexabroad_theme');if(!t){var m=document.cookie.match(/(?:^|; )nexabroad_theme=([^;]+)/);t=m?decodeURIComponent(m[1]):'';}if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./widget.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-link" aria-label="Nexabroad Home">
+        <img src="./assets/images/logo-nexabroad.png" alt="Nexabroad" />
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <button type="button" class="nav-trigger">Products <span aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="./nexa-ai.html">Nexa AI Agent<small>24/7 Admissions &amp; Calendar Booking SaaS</small></a>
+            <a href="https://sop.nexabroad.com" target="_blank" rel="noopener">SOP Studio<small>3-Phase Provenance SOP Intelligence</small></a>
+            <a href="https://countrymatch.nexabroad.com" target="_blank" rel="noopener">Country Match<small>Multi-Country &amp; Visa Readiness</small></a>
+            <a href="./services.html#partner-tools">Partner AI Tools<small>Curated EdTech Software Stack</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger">Solutions <span aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="./consultancies.html">Study-Abroad Consultancies<small>SOP Studio, Country Match &amp; Counsellor Mastery</small></a>
+            <a href="./k12.html">K–12 Schools &amp; Institutions<small>Assessment, Teacher Training &amp; Accreditation</small></a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <button type="button" class="nav-trigger">Services <span aria-hidden="true">▾</span></button>
+          <div class="nav-dropdown-menu">
+            <a href="./services.html#training">Professional Training<small>TKT, Classroom IT, IELTS &amp; Counsellor Mastery</small></a>
+            <a href="./services.html#consulting">Institutional Consulting<small>Custom AI Agents, Websites &amp; CRM Audits</small></a>
+          </div>
+        </div>
+
+        <a href="./founder.html" class="nav-link">Founder</a>
+      </nav>
+
+      <div class="header-cta-group">
+        <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle colour theme"></button>
+        <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaChat()">Chat with Nexa</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.openNexaBooking()">Book a Demo</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">Products</div>
+        <a href="./nexa-ai.html">Nexa AI Agent (SaaS)</a>
+        <a href="https://sop.nexabroad.com" target="_blank" rel="noopener">SOP Studio</a>
+        <a href="https://countrymatch.nexabroad.com" target="_blank" rel="noopener">Country Match</a>
+      </div>
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">B2B Solutions &amp; Services</div>
+        <a href="./consultancies.html">Study-Abroad Consultancies</a>
+        <a href="./k12.html">K–12 Schools &amp; Institutions</a>
+        <a href="./services.html">Professional Training &amp; Consulting</a>
+        <a href="./founder.html">About Sanjay Rai</a>
+      </div>
+      <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.openNexaBooking()">Book a B2B Demo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-dark">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow-dark">Exclusively B2B &bull; Education Intelligence &amp; Workflow Systems</span>
+          <h1>Better Education Decisions. <span>Stronger Institutions.</span></h1>
+          <p class="hero-lead">
+            Technology should never make education less human. Nexabroad equips <strong>Study-Abroad Consultancies</strong> and <strong>K–12 Schools</strong> with 24/7 AI admissions infrastructure, proprietary evaluation tools, and educator training that support professional judgment.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" onclick="window.openPlanCheckout('Nexa AI Starter SaaS', '14-Day Free Trial • ₹2,999/mo after trial • Live in 24 Hours')">
+              Start 14-Day Free Trial
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" class="btn btn-outline-light btn-lg" onclick="window.openNexaBooking('I would like to book a 15-minute live B2B demo for my institution.')">Book 15-Min Live Demo</button>
+          </div>
+          <p style="font-size:0.82rem;color:rgba(255,255,255,0.74);margin:-14px 0 22px;">
+            Live on your website in 24 hours &bull; Zero setup fee &bull; Cancel anytime
+          </p>
+          <div class="hero-metrics">
+            <div class="hero-metric">
+              <strong>24/7 Lead Capture</strong>
+              <span>Live AI + Google Meet booking</span>
+            </div>
+            <div class="hero-metric">
+              <strong>From ₹2,999/mo</strong>
+              <span>14-day free SaaS trial</span>
+            </div>
+            <div class="hero-metric">
+              <strong>2 Core Verticals</strong>
+              <span>Consultancies &amp; K–12 Schools</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Triage Card -->
+        <aside class="hero-card" aria-label="Select your institution track">
+          <div class="hero-card-top">
+            <span>Nexa Solutions Advisor</span>
+            <span class="pill" style="background:rgba(0,168,150,.22);color:#5EEAD4;">MVP Live</span>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-bubble">
+              Which institution are you scaling? Select a track to explore workflows or launch a live AI walkthrough.
+            </div>
+            <button type="button" class="track-quick-btn" onclick="window.selectAudienceTrack('consultancy')">
+              <div class="track-quick-meta">
+                <span>Track 01 &bull; Higher Ed</span>
+                <span>Explore Suite &rarr;</span>
+              </div>
+              <strong>Study-Abroad Consultancies</strong>
+              <p>Nexa 24/7 Lead Agent, SOP Studio, Country &amp; Visa Readiness, Counsellor Training</p>
+            </button>
+            <button type="button" class="track-quick-btn" onclick="window.selectAudienceTrack('k12')">
+              <div class="track-quick-meta">
+                <span>Track 02 &bull; Schools</span>
+                <span>Explore Suite &rarr;</span>
+              </div>
+              <strong>K–12 Schools &amp; Institutions</strong>
+              <p>Parent Inquiry Automation, Curriculum-Aligned Assessment, Teacher PD &amp; Accreditation</p>
+            </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:4px;font-size:0.82rem;color:var(--nx-muted);">
+              <span>Calendar sync: <strong style="color:var(--nx-heading);">sanjay@nexabroad.com</strong></span>
+              <button type="button" onclick="window.openNexaChat()" style="border:0;background:none;color:var(--nx-teal);font-weight:700;cursor:pointer;">Open Live Chat &rarr;</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- The Problem We Solve -->
+    <section class="section-tight section-white">
+      <div class="container">
+        <div class="section-heading is-center">
+          <span class="eyebrow">The Bottleneck</span>
+          <h2>Stop Losing Revenue &amp; Counsellor Hours to Fragmented Manual Work</h2>
+          <p>Education institutions invest heavily in reputation and marketing—only to leak enquiries after hours and burn skilled educators on repetitive manual tasks.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <span class="pill" style="align-self:flex-start;margin-bottom:14px;">For Study-Abroad Consultancies</span>
+            <h3>After-Hours Lead Leakage &amp; Manual Case Prep</h3>
+            <p>High-intent students research destinations late at night when offices are closed. Meanwhile, counsellors spend hours manually cross-checking country rules and drafting SOPs from scratch.</p>
+            <ul class="check-list">
+              <li>Capture &amp; qualify overseas applicants 24/7 instead of losing leads after 5 PM</li>
+              <li>Standardize country matching, visa-risk flags, and structured SOP reviews</li>
+              <li>Turn junior staff into consistent, confident advisors with workflow training</li>
+            </ul>
+            <div class="card-footer">
+              <a href="./consultancies.html" class="card-link">See Consultancy Solutions &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="pill" style="align-self:flex-start;margin-bottom:14px;">For K–12 Schools</span>
+            <h3>Parent Inquiry Overload &amp; Pedagogical Gaps</h3>
+            <p>Admissions desks repeat the same fee, curriculum, and tour details daily, while teachers need structured, curriculum-aligned intelligence and modern digital methodologies.</p>
+            <ul class="check-list">
+              <li>Automate parent FAQs and book campus tours straight into Google Calendar</li>
+              <li>Align classroom assessment and evidence tracking with curriculum standards</li>
+              <li>Deliver TKT, TESOL, and classroom IT enablement across faculty teams</li>
+            </ul>
+            <div class="card-footer">
+              <a href="./k12.html" class="card-link">See K–12 School Solutions &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-heading is-center">
+          <span class="eyebrow">How We Deliver</span>
+          <h2>The Three Pillars of Nexabroad</h2>
+          <p>A scalable B2B ecosystem combining high-margin SaaS infrastructure with high-impact training and institutional transformation.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+            </div>
+            <span class="pill" style="align-self:flex-start;margin-bottom:10px;">Pillar 01 &bull; Products</span>
+            <h3>Education Intelligence &amp; SaaS</h3>
+            <p>Flagship <strong>Nexa AI Agent</strong> (24/7 qualification &amp; Google Meet booking), paired with <strong>SOP Studio</strong>, <strong>Country Match</strong>, and curated partner EdTech tools.</p>
+            <div class="card-footer">
+              <a href="./nexa-ai.html" class="card-link">Explore Nexa AI &rarr;</a>
+              <span style="font-size:0.8rem;color:var(--nx-muted);font-weight:600;">From ₹2,999/mo</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <span class="pill" style="align-self:flex-start;margin-bottom:10px;">Pillar 02 &bull; Services</span>
+            <h3>Professional Training</h3>
+            <p>Self-paced video courses and live workshops covering <strong>TKT Preparation</strong>, <strong>IT Integration for Classrooms</strong>, <strong>Language &amp; IELTS Readiness</strong>, and <strong>Counsellor Workflow Mastery</strong>.</p>
+            <div class="card-footer">
+              <a href="./services.html#training" class="card-link">View Training Programs &rarr;</a>
+              <span style="font-size:0.8rem;color:var(--nx-muted);font-weight:600;">₹15k – ₹50k</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/></svg>
+            </div>
+            <span class="pill" style="align-self:flex-start;margin-bottom:10px;">Pillar 03 &bull; Services</span>
+            <h3>Institutional Consulting</h3>
+            <p>Full digital transformation: custom AI agents trained on institutional rules, high-converting websites &amp; portals, CRM integrations, and whole-school digital process audits.</p>
+            <div class="card-footer">
+              <a href="./services.html#consulting" class="card-link">Discuss Custom Build &rarr;</a>
+              <span style="font-size:0.8rem;color:var(--nx-muted);font-weight:600;">₹50k – ₹1L+</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual B2B Track Explorer -->
+    <section class="section section-white" id="solutions">
+      <div class="container">
+        <div class="section-heading is-center">
+          <span class="eyebrow">Dual B2B Solutions</span>
+          <h2>Select Your Institution Track</h2>
+          <p>Purpose-built workflows for Study-Abroad Consultancies and K–12 Schools.</p>
+          <div style="margin-top:24px;">
+            <div class="tab-bar" data-tab-group="audience">
+              <button type="button" class="tab-btn is-active" data-tab-target="consultancy">Study-Abroad Consultancies</button>
+              <button type="button" class="tab-btn" data-tab-target="k12">K–12 Schools &amp; Institutions</button>
+            </div>
+          </div>
+        </div>
+
+        <div data-tab-panel-group="audience" data-tab-panel="consultancy" class="tab-panel is-active">
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Agency Seat License &bull; sop.nexabroad.com</span>
+              <h3>SOP Studio (B2B Team Workflow)</h3>
+              <p>Turn 4-hour manual SOP rewrites into a structured 3-phase workflow: 20-question student intake, official university verification, contradiction flags, and counsellor sign-off.</p>
+              <div class="card-footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.openPlanCheckout('SOP Studio Agency Access', 'B2B Consultancy Licensing • Live Onboarding in 24 Hours')">Activate Agency Access</button>
+                <a href="https://sop.nexabroad.com" target="_blank" rel="noopener" class="card-link">Preview &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Lead Magnet Embed &bull; countrymatch.nexabroad.com</span>
+              <h3>Country Match &amp; Visa Readiness</h3>
+              <p>Embed a high-converting 17-country destination &amp; visa readiness assessor on your agency site—capturing qualified student leads and instant scoring reports automatically.</p>
+              <div class="card-footer">
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.openPlanCheckout('Country Match B2B Embed', 'Co-Branded Consultancy Lead Magnet &amp; Assessment')">Get Agency Embed</button>
+                <a href="https://countrymatch.nexabroad.com" target="_blank" rel="noopener" class="card-link">Preview &rarr;</a>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="pill pill-navy" style="align-self:flex-start;margin-bottom:12px;">Workflow &amp; Training</span>
+              <h3>University Match &amp; Counsellor Mastery</h3>
+              <p>Combine structured programme discovery with counsellor workflow training so your team moves from fragmented spreadsheets to auditable, ethical admissions guidance.</p>
+              <div class="card-footer">
+                <a href="./consultancies.html" class="card-link">Explore Full Workflow &rarr;</a>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaBooking('We want Counsellor Workflow Training for our team.')">Enquire</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div data-tab-panel-group="audience" data-tab-panel="k12" class="tab-panel">
+          <div class="grid-3">
+            <article class="card">
+              <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Diagnostics &amp; CEFR/GESE</span>
+              <h3>Curriculum-Aligned Assessment</h3>
+              <p>Evidence-based classroom diagnostics aligned to prescribed school curricula—capturing communicative profiles, speaking readiness, and cumulative learner progression beyond rote exam scores.</p>
+              <div class="card-footer">
+                <a href="./k12.html#assessment" class="card-link">Explore Assessment &rarr;</a>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaBooking('We want a K-12 Curriculum-Aligned Assessment demo.')">Demo</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Faculty Enablement</span>
+              <h3>Teacher Training &amp; Classroom Intelligence</h3>
+              <p>Structured TESOL-powered English pedagogy, TKT preparation, and classroom IT integration workshops paired with chapter-level teaching packs that raise instructional consistency.</p>
+              <div class="card-footer">
+                <a href="./k12.html#training" class="card-link">Explore Teacher PD &rarr;</a>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaBooking('Tell me about K-12 Teacher Training and TKT programs.')">Enquire</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <span class="pill pill-navy" style="align-self:flex-start;margin-bottom:12px;">Accreditation &amp; Scale</span>
+              <h3>Whole-School Improvement &amp; AI Desk</h3>
+              <p>Deploy a 24/7 parent admissions AI agent alongside institutional digital audits, academic governance benchmarks, and accreditation readiness roadmaps.</p>
+              <div class="card-footer">
+                <a href="./k12.html#improvement" class="card-link">Explore School Audits &rarr;</a>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaBooking('We are interested in Whole-School Improvement and Accreditation.')">Book Call</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive B2B Intelligence Sandbox -->
+    <section class="section" id="sandbox">
+      <div class="container">
+        <div class="section-heading is-center">
+          <span class="eyebrow">Interactive Architecture Preview</span>
+          <h2>Experience Nexabroad’s Intelligence Engines Live</h2>
+          <p>Inspect how our proprietary workflows operate under the hood—powered by verified destination benchmarks, provenance-locked SOP pipelines, and K–12 classroom intelligence.</p>
+          <div style="margin-top:24px;">
+            <div class="tab-bar" data-tab-group="sandbox">
+              <button type="button" class="tab-btn is-active" data-tab-target="country">Country &amp; Visa Benchmarks</button>
+              <button type="button" class="tab-btn" data-tab-target="sop">SOP Studio 3-Phase Pipeline</button>
+              <button type="button" class="tab-btn" data-tab-target="classroom">K–12 Classroom Intelligence</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sandbox Tab 1: Country & Visa Facts -->
+        <div data-tab-panel-group="sandbox" data-tab-panel="country" class="tab-panel is-active">
+          <div class="sandbox-shell">
+            <div class="sandbox-controls">
+              <div class="filter-group">
+                <label class="sr-only" for="sandboxBudget">Annual Budget</label>
+                <select id="sandboxBudget" class="filter-select">
+                  <option value="999999">Any Annual Budget (Tuition + Living)</option>
+                  <option value="25000">Under $25,000 / year</option>
+                  <option value="35000">Under $35,000 / year</option>
+                  <option value="45000">Under $45,000 / year</option>
+                </select>
+
+                <label class="sr-only" for="sandboxPsw">Minimum Post-Study Work</label>
+                <select id="sandboxPsw" class="filter-select">
+                  <option value="0">Any Post-Study Work (PSW)</option>
+                  <option value="24">24+ Months PSW</option>
+                  <option value="36">36+ Months PSW</option>
+                </select>
+
+                <label class="sr-only" for="sandboxLang">Primary Language</label>
+                <select id="sandboxLang" class="filter-select">
+                  <option value="all">All Languages</option>
+                  <option value="english">English-Friendly Daily Life</option>
+                </select>
+              </div>
+              <a href="https://countrymatch.nexabroad.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Launch Full Country Match &rarr;</a>
+            </div>
+            <div class="sandbox-meta-bar">
+              <span id="sandboxDataStatus" class="data-status-pill"><span class="data-status-dot"></span><span>Loading destination benchmarks...</span></span>
+              <span>Indicative counsellor benchmarks — always verify active rules on official immigration portals.</span>
+            </div>
+            <div id="countrySandboxGrid" class="country-grid" data-live-api="https://countrymatch.nexabroad.com/api/country-facts.php" data-source="./data/country-facts.json">
+              <div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--nx-muted);">Loading verified destination benchmarks...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sandbox Tab 2: SOP Studio 3-Phase Pipeline -->
+        <div data-tab-panel-group="sandbox" data-tab-panel="sop" class="tab-panel">
+          <div class="sandbox-shell">
+            <div class="sandbox-controls">
+              <strong style="color:var(--nx-heading);font-size:0.95rem;">SOP Studio: Zero-Hallucination Provenance Architecture</strong>
+              <a href="https://sop.nexabroad.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open SOP Studio &rarr;</a>
+            </div>
+            <div class="pipeline-grid">
+              <div class="pipeline-step">
+                <div class="pipeline-num">Phase 01 &bull; Structured Intake</div>
+                <h3>20-Question Adaptive Discovery</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Captures academic chronology, backlogs, study gaps, repeatable projects, and career goals—eliminating vague brainstorming and generic templates.</p>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num">Phase 02 &bull; Official Research</div>
+                <h3>University Domain Verification</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Fetches official university programme pages, checks separate Research Proposal or prompt rules, and flags contradictions or unresolved facts before any AI drafting.</p>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num">Phase 03 &bull; Human-Gated Draft</div>
+                <h3>Provenance-Locked Review</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Drafts strictly from verified <code>student_fact</code> and <code>official_source</code> records, with mandatory counsellor/founder review, version diffs, and final sign-off.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sandbox Tab 3: K-12 Classroom Intelligence -->
+        <div data-tab-panel-group="sandbox" data-tab-panel="classroom" class="tab-panel">
+          <div class="sandbox-shell">
+            <div class="sandbox-controls">
+              <strong style="color:var(--nx-heading);font-size:0.95rem;">K–12 Classroom Intelligence: Curriculum-to-Evidence Loop</strong>
+              <a href="./k12.html" class="btn btn-primary btn-sm">Explore K–12 Suite &rarr;</a>
+            </div>
+            <div class="pipeline-grid">
+              <div class="pipeline-step">
+                <div class="pipeline-num">Layer 01 &bull; Curriculum Mapping</div>
+                <h3>Prescribed Textbook Intelligence</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Converts prescribed school textbooks and chapters into structured Micro-Pedagogical Specifications (MPS) and ready-to-deliver classroom teaching packs.</p>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num">Layer 02 &bull; Competency Matrix</div>
+                <h3>CEFR &amp; GESE-Aligned Assessment</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Tracks communicative competence, speaking readiness, and cumulative student evidence across grades instead of relying solely on year-end paper marks.</p>
+              </div>
+              <div class="pipeline-step">
+                <div class="pipeline-num">Layer 03 &bull; School Governance</div>
+                <h3>Leadership &amp; Accreditation Insights</h3>
+                <p style="font-size:0.9rem;color:var(--nx-text);margin-top:8px;">Gives principals and department heads clear visibility into lesson delivery, teacher enablement progress, and whole-school improvement milestones.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Nexa AI Spotlight + Pricing -->
+    <section class="section section-white" id="pricing">
+      <div class="container">
+        <div class="section-heading is-center">
+          <span class="eyebrow">Transparent B2B Pricing</span>
+          <h2>Start With Nexa AI Risk-Free, Scale Across Your Institution</h2>
+          <p>Fractions-of-a-cent infrastructure efficiency passed to your institution—plus high-touch training and custom digital transformation when you need it.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="pricing-card">
+            <span class="pill" style="align-self:flex-start;">Most Popular Hook</span>
+            <h3 style="margin-top:14px;">Starter SaaS</h3>
+            <p style="font-size:0.9rem;color:var(--nx-muted);">Ideal for single-branch consultancies and K–12 schools ready to stop losing after-hours leads.</p>
+            <div class="price-figure">₹2,999 <span>/ month</span></div>
+            <p style="font-size:0.82rem;color:var(--nx-teal);font-weight:700;margin-bottom:8px;">14-Day Free Trial &bull; No Setup Fee</p>
+            <ul class="check-list">
+              <li>24/7 Nexa AI Agent (FastAPI + gpt-4o-mini)</li>
+              <li>Custom institution knowledge base training</li>
+              <li>Automated K–12 vs. Higher Ed triage &amp; capture</li>
+              <li>Direct Google Calendar &amp; Google Meet booking</li>
+              <li>1-line website embed &amp; managed hosting</li>
+            </ul>
+            <div class="card-footer" style="border-top:0;padding-top:14px;">
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="window.openPlanCheckout('Nexa AI Starter SaaS', '14-Day Free Trial • ₹2,999/mo after trial • No Setup Fee')">Start 14-Day Free Trial</button>
+            </div>
+          </article>
+
+          <article class="pricing-card is-featured">
+            <span class="pill" style="align-self:flex-start;background:#1A2B4C;color:#5EEAD4;">Professional White-Label</span>
+            <h3 style="margin-top:14px;">Brand-Owned AI</h3>
+            <p style="font-size:0.9rem;color:var(--nx-muted);">For established institutions and multi-counsellor agencies that want 100% brand ownership.</p>
+            <div class="price-figure">₹7,999 <span>/ month</span></div>
+            <p style="font-size:0.82rem;color:var(--nx-teal);font-weight:700;margin-bottom:8px;">Zero Nexabroad Branding</p>
+            <ul class="check-list">
+              <li>Everything in Starter SaaS</li>
+              <li>Remove Nexabroad branding completely</li>
+              <li>Your custom logo, brand colors &amp; AI greeting</li>
+              <li>Priority multi-counsellor calendar routing</li>
+              <li>Custom FAQ &amp; programme brochure updates</li>
+            </ul>
+            <div class="card-footer" style="border-top:0;padding-top:14px;">
+              <button type="button" class="btn btn-navy" style="width:100%;" onclick="window.openPlanCheckout('Nexa AI Professional White-Label', '₹7,999/mo • Zero Nexabroad Branding • Live in 24 Hours')">Activate White-Label</button>
+            </div>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pill pill-navy" style="align-self:flex-start;">Fast-Start Pilots &amp; Enterprise</span>
+            <h3 style="margin-top:14px;">Workshops &amp; Custom</h3>
+            <p style="font-size:0.9rem;color:var(--nx-muted);">Launch with a single-session ₹15,000 faculty/counsellor pilot or scope a custom digital build.</p>
+            <div class="price-figure">₹15,000 <span>/ pilot up</span></div>
+            <p style="font-size:0.82rem;color:var(--nx-teal);font-weight:700;margin-bottom:8px;">Training ₹15k–₹50k &bull; Consulting ₹50k–₹1L+</p>
+            <ul class="check-list">
+              <li>1-day TKT, IELTS, or Counsellor Mastery pilot</li>
+              <li>SOP Studio &amp; Country Match agency licensing</li>
+              <li>Reseller &amp; custom domain deployments</li>
+              <li>Institutional websites, portals &amp; CRM integration</li>
+              <li>ITIL / ISO-informed digital &amp; accreditation audits</li>
+            </ul>
+            <div class="card-footer" style="border-top:0;padding-top:14px;">
+              <button type="button" class="btn btn-outline-navy" style="width:100%;" onclick="window.openPlanCheckout('₹15,000 Pilot Workshop / Custom Scope', 'Single-session Training Pilot (₹15k) or Custom Build (₹50k+)')">Book Pilot or Custom Scope</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Live in 24 Hours Strip -->
+        <div class="steps-strip">
+          <div class="step-box">
+            <span class="step-badge">Step 01 &bull; 2 Minutes</span>
+            <h3>Activate &amp; Share Your URL</h3>
+            <p style="font-size:0.88rem;color:var(--nx-text);margin-top:6px;">Pick Starter or White-Label and submit your website or brochure. No credit card barrier to start the 14-day trial.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-badge">Step 02 &bull; Within 24 Hours</span>
+            <h3>We Train &amp; Sync Calendar</h3>
+            <p style="font-size:0.88rem;color:var(--nx-text);margin-top:6px;">We ingest your fees, intakes, and rules into PostgreSQL and connect Google Calendar Meet booking for your team.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-badge">Step 03 &bull; 1-Line Paste</span>
+            <h3>Go Live &amp; Capture Leads</h3>
+            <p style="font-size:0.88rem;color:var(--nx-text);margin-top:6px;">Paste one script tag onto Hostinger, WordPress, or any static site and start booking after-hours enquiries immediately.</p>
+          </div>
+        </div>
+
+        <!-- B2B Buyer FAQ -->
+        <div style="margin-top:52px;">
+          <div class="section-heading is-center" style="margin-bottom:26px;">
+            <span class="eyebrow">Buyer Questions Answered</span>
+            <h2 style="font-size:1.75rem;">Everything You Need to Decide Quickly</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-q" aria-expanded="true">
+                <span>How fast can Nexa AI go live on our consultancy or school website?</span>
+                <span class="faq-icon">-</span>
+              </button>
+              <div class="faq-a">
+                Within <strong>24 hours</strong>. You share your brochures, fee sheets, or website URL; we configure your knowledge base and Google Calendar booking, and send you a single script tag to paste onto your site.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>How do you prevent the AI from hallucinating fake fees or visa guarantees?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                Nexa is strictly grounded in your institution’s uploaded PostgreSQL knowledge base and explicit guardrails. For edge cases or personal advice, Nexa automatically routes the user to book a Google Meet with your human team.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Can we remove Nexabroad branding and use our own logo and colours?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                Yes. Our <strong>Professional White-Label plan (₹7,999/month)</strong> removes all Nexabroad branding and customizes the widget colours, logo, and greeting to match your institution.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q" aria-expanded="false">
+                <span>Is there a setup fee or annual lock-in on the ₹2,999/month plan?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-a">
+                No setup fee and no annual lock-in. Every SaaS deployment starts with a <strong>14-day free trial</strong> so you can measure real booked demos before continuing month-to-month.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="section" id="founder">
+      <div class="container">
+        <div class="founder-box">
+          <img src="./assets/images/sanjay-rai.jpg" alt="Sanjay Rai, Founder of Nexabroad" class="founder-photo" />
+          <div>
+            <span class="eyebrow">About the Founder</span>
+            <h2 style="font-size:clamp(1.7rem,3vw,2.35rem);margin-top:10px;">Sanjay Rai</h2>
+            <p style="color:var(--nx-teal);font-weight:700;font-size:0.95rem;margin-top:4px;">Founder &amp; Product Architect &bull; 20+ Yrs in Enterprise IT, International Education &amp; EdTech</p>
+            <blockquote class="founder-quote">
+              “I look at the student, not just the application. Technology should never make education less human—we build systems that support professional judgment and help educators understand the learner beyond academic scores.”
+            </blockquote>
+            <p style="color:var(--nx-text);font-size:0.98rem;">
+              Combining two decades of enterprise ITIL/ISO process leadership with hands-on management of 15+ counsellor teams, Cambridge/CEFR school transitions across 70+ faculty, and 1,000+ IELTS/PTE learners, Sanjay built Nexabroad to turn fragmented operations into dependable B2B intelligence.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+              <span class="pill">TESOL &amp; IELTS/PTE Specialist</span>
+              <span class="pill pill-navy">ITIL &bull; ISO 27001 &bull; ISO 9001</span>
+              <span class="pill pill-navy">PRINCE2 &bull; Lean Six Sigma</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+              <a href="./founder.html" class="btn btn-navy btn-sm">Founder Perspective</a>
+              <a href="mailto:sanjay@nexabroad.com" class="btn btn-outline-navy btn-sm">Email sanjay@nexabroad.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section-tight" style="padding-bottom:76px;">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Ready to Automate Lead Capture &amp; Upgrade Institutional Workflows?</h2>
+            <p>Book a 20-minute live Google Meet demo directly with Sanjay Rai through Nexa AI, or test the 14-day free trial on your website.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <button type="button" class="btn btn-primary btn-lg" onclick="window.openNexaBooking()">Book Live Demo</button>
+            <a href="./nexa-ai.html#calculator" class="btn btn-outline-light btn-lg">Calculate Lost Revenue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="./assets/images/logo-nexabroad.png" alt="Nexabroad" />
+          <p style="font-size:0.86rem;line-height:1.6;">
+            B2B Education Intelligence, Training &amp; Workflow Solutions for Study-Abroad Consultancies and K–12 Schools.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="./nexa-ai.html">Nexa AI Agent</a>
+          <a href="https://sop.nexabroad.com" target="_blank" rel="noopener">SOP Studio</a>
+          <a href="https://countrymatch.nexabroad.com" target="_blank" rel="noopener">Country Match</a>
+          <a href="./services.html#partner-tools">Partner AI Tools</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Solutions &amp; Services</h4>
+          <a href="./consultancies.html">Study-Abroad Consultancies</a>
+          <a href="./k12.html">K–12 Schools</a>
+          <a href="./services.html#training">Professional Training</a>
+          <a href="./services.html#consulting">Institutional Consulting</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company &amp; Contact</h4>
+          <a href="./founder.html">About Sanjay Rai</a>
+          <a href="mailto:info@nexabroad.com">info@nexabroad.com</a>
+          <a href="mailto:sanjay@nexabroad.com">sanjay@nexabroad.com</a>
+          <a href="mailto:support@nexabroad.com">support@nexabroad.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="./privacy-policy.html">Privacy Policy</a>
+          <a href="./terms-and-conditions.html">Terms &amp; Conditions</a>
+          <a href="./affiliate-disclosure.html">Affiliate Disclosure</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Nexabroad. All rights reserved.</span>
+        <span>Better Education Decisions. Stronger Institutions.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.openNexaChat = window.openNexaChat || function(msg) { window.__nexaOpenPending = msg || true; };
+    window.openNexaBooking = window.openNexaBooking || function(msg) { window.__nexaBookingPending = msg || true; };
+  </script>
+  <script src="./js/site.js" defer></script>
+  <script src="./widget.js" defer></script>
+</body>
+</html>

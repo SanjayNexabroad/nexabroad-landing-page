@@ -1,0 +1,17 @@
+RewriteEngine On
+
+# Legacy PHP & directory routes -> clean static HTML equivalents
+RewriteRule ^index\.php$ / [R=301,L]
+RewriteRule ^nexa-ai-agent\.php$ /nexa-ai.html [R=301,L]
+RewriteRule ^professional-training\.php$ /services.html#training [R=301,L,NE]
+RewriteRule ^institutional-consulting\.php$ /services.html#consulting [R=301,L,NE]
+RewriteRule ^partner-ai-tools\.php$ /services.html#partner-tools [R=301,L,NE]
+RewriteRule ^custom-integrations\.php$ /services.html#consulting [R=301,L,NE]
+RewriteRule ^training-consulting\.php$ /services.html [R=301,L]
+RewriteRule ^higher-ed-solutions\.php$ /consultancies.html [R=301,L]
+RewriteRule ^k12-solutions\.php$ /k12.html [R=301,L]
+RewriteRule ^k12/?$ /k12.html [R=301,L]
+RewriteRule ^founder/?$ /founder.html [R=301,L]
+RewriteRule ^privacy-policy\.php$ /privacy-policy.html [R=301,L]
+RewriteRule ^terms-and-conditions\.php$ /terms-and-conditions.html [R=301,L]
+RewriteRule ^affiliate-disclosure\.php$ /affiliate-disclosure.html [R=301,L]

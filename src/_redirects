@@ -1,0 +1,17 @@
+# Render Static Site redirect rules (publish directory: src)
+/index.php                  /                               301
+/nexa-ai-agent.php          /nexa-ai.html                   301
+/professional-training.php  /services.html                  301
+/institutional-consulting.php /services.html                301
+/partner-ai-tools.php       /services.html                  301
+/custom-integrations.php    /services.html                  301
+/training-consulting.php    /services.html                  301
+/higher-ed-solutions.php    /consultancies.html             301
+/k12-solutions.php          /k12.html                       301
+/k12                        /k12.html                       301
+/k12/                       /k12.html                       301
+/founder                    /founder.html                   301
+/founder/                   /founder.html                   301
+/privacy-policy.php         /privacy-policy.html            301
+/terms-and-conditions.php   /terms-and-conditions.html      301
+/affiliate-disclosure.php   /affiliate-disclosure.html      301
