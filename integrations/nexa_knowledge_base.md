@@ -20,7 +20,6 @@ Use this document to update the `knowledge_base` / RAG store inside `C:\Projects
 
 ### Proprietary B2B Study-Abroad Tools
 - **SOP Studio (`https://sop.nexabroad.com`):** Agency seat workflow with 3 phases: (1) 20-question structured intake + adaptive follow-ups, (2) official university domain research & contradiction detection, (3) provenance-locked AI draft (`student_fact` + `official_source`) with mandatory counsellor/founder approval.
-- **Country Match & Visa Readiness (`https://countrymatch.nexabroad.com`):** Co-branded B2B lead-magnet embed comparing 17+ study destinations on historical approval rates, tuition + living costs, post-study work duration (e.g., Germany 18m, Ireland 24m, UK 24m through Dec 2026 / 18m from Jan 2027, Canada up to 36m PGWP, Australia 24m base + research/regional), safety, and ROI.
 
 ### K–12 Classroom Intelligence Suite
 - **Curriculum-Aligned Assessment:** CEFR and GESE-aligned diagnostics tracking student communication and cumulative evidence beyond rote marks.

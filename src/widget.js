@@ -7,7 +7,7 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="I represent a Study-Abroad Consultancy. Tell me about Nexa AI, SOP Studio, and Country Match.">Study-Abroad Consultancy</button>
+      <button type="button" class="nexa-chip" data-chip="I represent a Study-Abroad Consultancy. Tell me about Nexa AI and SOP Studio.">Study-Abroad Consultancy</button>
       <button type="button" class="nexa-chip" data-chip="I represent a K-12 School. How can Nexa automate parent inquiries and teacher training?">K-12 School</button>
       <button type="button" class="nexa-chip" data-chip="Tell me about the \u20B92,999/month Starter AI Agent and 14-day free trial.">Pricing (\u20B92,999/mo)</button>
       <button type="button" class="nexa-chip" data-chip="I would like to book a 15-minute live demo right away.">Book Live Demo</button>
