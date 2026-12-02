@@ -1,23 +1,23 @@
 # Nexabroad Corporate Landing Page (`nexabroad.com`)
 
-Clean, `$0/mo` static B2B website for **Nexabroad** — serving **Study-Abroad Consultancies** and **K–12 Schools**.
+Clean, `$0/mo` static B2B website for **Nexabroad** — helping schools improve how English teachers develop oral fluency inside ordinary classrooms.
 
 ## Folder Structure
 
 ```text
 src/
-├── index.html                  # B2B Executive Homepage + Interactive Intelligence Sandbox
-├── nexa-ai.html                # Two AI Helpdesks (K-12 & Study Abroad) + Revenue Calculator + Pricing
-├── consultancies.html          # Study-Abroad Consultancy Suite (AI Helpdesk, Training, Portals)
-├── k12.html                    # K–12 Schools (AI Helpdesk for K-12, Assessment, Teacher PD, Audits)
-├── services.html               # Professional Training (₹15k–₹50k) & Institutional Consulting (₹50k–₹1L+)
+├── index.html                  # Flagship Landing Page (5 Offerings, School Packages, Zero-Bloat Scope)
+├── nexa-ai.html                # Nexabroad Classroom Fluency Kit (₹299/mo & School Plans ₹999–₹2,999/mo)
+├── services.html               # Teacher Training (₹7,500 / ₹14,999) & Consulting (₹7,500 / ₹4,999/mo)
+├── k12.html                    # For Schools & Principals (Packages & Adoption Sequence)
+├── consultancies.html          # Portfolio Focus Notice & Links to School Offerings
 ├── founder.html                # About Sanjay Rai
 ├── privacy-policy.html         # B2B SaaS Privacy Policy
 ├── terms-and-conditions.html   # B2B SaaS Terms & Conditions
 ├── affiliate-disclosure.html   # Partner Tools Commercial Disclosure
-├── widget.css / widget.js      # Nexabroad Help Desk Widget (routes to K-12 or Study-Abroad AI Counsellor)
+├── widget.css / widget.js      # Nexabroad Help Desk Chat Widget (nexabroad-agent-api.onrender.com)
 ├── styles/main.css             # Unified Brand Design System (#1A2B4C / #00A896 / #F8FAFC)
-├── js/site.js                  # Navigation, Tabs, Express Trial Modal & Revenue Calculator
+├── js/site.js                  # Navigation, Tabs & School Request Modal
 ├── assets/images/              # Web-optimized logo & founder portrait
 ├── .htaccess / _redirects      # 301 redirects for legacy .php URLs (Hostinger & Render)
 └── sitemap.xml / robots.txt
