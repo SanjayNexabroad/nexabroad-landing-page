@@ -1,25 +1,24 @@
 # Nexabroad Corporate Landing Page (`nexabroad.com`)
 
-Clean, `$0/mo` static B2B website for **Nexabroad** — helping schools improve how English teachers develop oral fluency inside ordinary classrooms.
+Clean, `$0/mo` static B2B website for **Nexabroad** — organized around **one clean executive homepage** plus **two cleanly segregated sub-pages** (`Study Abroad` and `K–12 Schools`).
 
 ## Folder Structure
 
 ```text
 src/
-├── index.html                  # Flagship Landing Page (5 Offerings, School Packages, Zero-Bloat Scope)
-├── nexa-ai.html                # Nexabroad Classroom Fluency Kit (₹299/mo & School Plans ₹999–₹2,999/mo)
-├── services.html               # Teacher Training (₹7,500 / ₹14,999) & Consulting (₹7,500 / ₹4,999/mo)
-├── k12.html                    # For Schools & Principals (Packages & Adoption Sequence)
-├── consultancies.html          # Portfolio Focus Notice & Links to School Offerings
+├── index.html                  # Clean Executive Router Hub + Help Desk Triage
+├── consultancies.html          # Track 01: Study-Abroad Consultancies (AI Helpdesk, Calculator, Training, CRM)
+├── k12.html                    # Track 02: K–12 Schools (5 Classroom Fluency Offerings, 3 Packages, Zero-Bloat Scope)
 ├── founder.html                # About Sanjay Rai
+├── nexa-ai.html / services.html # Legacy fallback pages routing cleanly to the 2 segregated sub-pages
 ├── privacy-policy.html         # B2B SaaS Privacy Policy
 ├── terms-and-conditions.html   # B2B SaaS Terms & Conditions
 ├── affiliate-disclosure.html   # Partner Tools Commercial Disclosure
-├── widget.css / widget.js      # Nexabroad Help Desk Chat Widget (nexabroad-agent-api.onrender.com)
+├── widget.css / widget.js      # Nexa Help Desk Widget (routes to Study-Abroad or K–12 AI Counsellor)
 ├── styles/main.css             # Unified Brand Design System (#1A2B4C / #00A896 / #F8FAFC)
-├── js/site.js                  # Navigation, Tabs & School Request Modal
+├── js/site.js                  # Navigation, Track-Aware Express Modal & Revenue Calculator
 ├── assets/images/              # Web-optimized logo & founder portrait
-├── .htaccess / _redirects      # 301 redirects for legacy .php URLs (Hostinger & Render)
+├── .htaccess / _redirects      # 301 redirects for legacy URLs (Hostinger & Render)
 └── sitemap.xml / robots.txt
 ```
 

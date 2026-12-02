@@ -7,22 +7,22 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="Tell me about the Classroom Fluency Kit (\u20B9299/teacher/mo) and school plans (\u20B9999–\u20B92,999/mo).">Fluency Kit (\u20B9299/mo)</button>
-      <button type="button" class="nexa-chip" data-chip="Explain the \u20B97,500 Online Fluency Teaching Workshop and \u20B97,500 Remote Classroom Fluency Audit.">Workshops &amp; Audits (\u20B97,500)</button>
-      <button type="button" class="nexa-chip" data-chip="Help me compare the 3 school packages: Fluency Kickstart (\u20B99,999), Classroom Programme (\u20B924,999), and School Partnership (\u20B939,999).">School Packages</button>
-      <button type="button" class="nexa-chip" data-chip="I want to book a 15-minute school discussion slot.">Book School Call</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore the AI Helpdesk for Study Abroad (\u20B92,999/mo) or Counsellor Training.">Study Abroad (\u20B92,999/mo)</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore Classroom Oral Fluency (Fluency Kit \u20B9299/mo, \u20B97,500 Workshop/Audit, or School Packages).">K-12 Schools (\u20B9299/mo+)</button>
+      <button type="button" class="nexa-chip" data-chip="I am not sure which track fits best—please help identify whether we need Study-Abroad or K-12 solutions and connect me to the right specialist.">Help Me Choose Track</button>
+      <button type="button" class="nexa-chip" data-chip="Please route me to the matching specialist AI counsellor to book a 15-minute walkthrough.">Book 15-Min Walkthrough</button>
     </div>
   `;
 
   const widgetHTML = `
     <div id="nexa-widget-container">
-      <div id="nexa-teaser">Nexabroad Help Desk \u2022 Classroom Oral Fluency \uD83D\uDC4B</div>
+      <div id="nexa-teaser">Nexabroad Help Desk \u2022 Study Abroad or K-12 \uD83D\uDC4B</div>
       
-      <button id="nexa-chat-button" aria-label="Open Nexabroad Help Desk">
+      <button id="nexa-chat-button" aria-label="Open Nexa Help Desk">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       </button>
 
-      <div id="nexa-chat-window" role="dialog" aria-label="Nexabroad Help Desk">
+      <div id="nexa-chat-window" role="dialog" aria-label="Nexa Help Desk">
         <div id="nexa-chat-header">
           <div class="nexa-header-info">
             <div class="nexa-avatar-container">
@@ -30,8 +30,8 @@
               <span class="nexa-status-dot"></span>
             </div>
             <div>
-              <h3>Nexabroad Help Desk</h3>
-              <p>Classroom Fluency Kit, Workshops &amp; Audits</p>
+              <h3>Nexa Help Desk</h3>
+              <p>Routes to Study-Abroad or K-12 AI Counsellor</p>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -46,19 +46,19 @@
         
         <div id="nexa-chat-body">
           <div class="nexa-message bot">
-            Welcome to <strong>Nexabroad</strong>. We help schools improve how English teachers develop oral fluency inside ordinary classrooms. Ask about our <strong>Classroom Fluency Kit (\u20B9299/mo)</strong>, workshops, audits, or integrated school packages.
+            Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution type and goal, and I will route you cleanly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
           </div>
           ${quickRepliesHTML}
         </div>
         
         <div id="nexa-chat-input-area">
-          <input type="text" id="nexa-chat-input" placeholder="Ask about kits, workshops, or packages..." autocomplete="off">
+          <input type="text" id="nexa-chat-input" placeholder="Consultancy or school requirements..." autocomplete="off">
           <button id="nexa-send-btn" aria-label="Send message">
              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </button>
         </div>
         
-        <div id="nexa-branding">\u26A1 Powered by <strong>Nexabroad</strong></div>
+        <div id="nexa-branding">\u26A1 Powered by <strong>Nexabroad Help Desk</strong></div>
       </div>
     </div>
   `;
@@ -76,7 +76,7 @@
 
   const initialGreeting = `
     <div class="nexa-message bot">
-      Welcome to <strong>Nexabroad</strong>. We help schools improve how English teachers develop oral fluency inside ordinary classrooms. Ask about our <strong>Classroom Fluency Kit (\u20B9299/mo)</strong>, workshops, audits, or integrated school packages.
+      Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution type and goal, and I will route you cleanly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
     </div>
     ${quickRepliesHTML}
   `;
@@ -232,7 +232,7 @@
       chatWindow.style.display = 'flex';
       const prompt = (typeof contextPrompt === 'string' && contextPrompt.trim())
         ? contextPrompt.trim()
-        : "I represent a school interested in Nexabroad's Classroom Fluency portfolio. Please show available 15-minute briefing slots.";
+        : "Route me to the appropriate specialist AI counsellor (Study-Abroad or K-12) and show available 15-minute briefing slots.";
       setTimeout(() => sendMessage(prompt), 300);
     }
   };

@@ -7,6 +7,9 @@
 /custom-integrations.php    /services.html                  301
 /training-consulting.php    /services.html                  301
 /higher-ed-solutions.php    /consultancies.html             301
+/study-abroad               /consultancies.html             301
+/study-abroad/              /consultancies.html             301
+/study-abroad.html          /consultancies.html             301
 /k12-solutions.php          /k12.html                       301
 /k12                        /k12.html                       301
 /k12/                       /k12.html                       301

@@ -123,14 +123,53 @@
     if (icon) icon.textContent = isOpen ? '-' : '+';
   });
 
-  // 7. Express Institutional Request & School Booking Modal
+  // 7. Segregated Help Desk Request & Booking Modal (Study Abroad vs K-12)
   const NEXA_API = 'https://nexabroad-agent-api.onrender.com/api/chat';
   let modalBackdrop = null;
   let activePlan = {
-    title: 'Nexabroad Fluency Teaching Workshop',
-    meta: '₹7,500 Online (up to 15 teachers) • Excl. GST',
-    defaultTrack: 'Fluency Teaching Workshop (₹7,500)'
+    title: 'Selected Plan',
+    meta: '',
+    counsellor: 'K-12 AI Counsellor',
+    optionValue: '',
   };
+
+  const TRACK_OPTIONS = {
+    'Study-Abroad AI Counsellor': [
+      'AI Helpdesk for Study Abroad — Starter SaaS (₹2,999/mo • 14-day trial)',
+      'AI Helpdesk for Study Abroad — White-Label (₹7,999/mo)',
+      'Multi-Branch Study-Abroad Helpdesk Rollout',
+      'Counsellor Workflow Mastery Pilot (₹15,000 • ₹15k–₹50k)',
+      'Consultancy Websites, Portals & CRM Consulting (₹50k–₹1L+)',
+    ],
+    'K-12 AI Counsellor': [
+      'Classroom Fluency Kit (₹299/teacher · School Plans ₹999–₹2,999/mo)',
+      'Fluency Teaching Workshop (₹7,500 Online / ₹12,500 On-site)',
+      'Teacher Fluency Programme (₹14,999 · 4 Weeks)',
+      'Classroom Fluency Audit (₹7,500 Remote / ₹12,500 On-site)',
+      'Classroom Implementation Support (₹4,999/mo)',
+      'Fluency Kickstart Entry Package (₹9,999)',
+      'Fluency Classroom Programme Package (₹24,999)',
+      'Fluency School Partnership Package (₹39,999)',
+    ],
+  };
+
+  function inferOptionValue(counsellor, title) {
+    if (counsellor === 'Study-Abroad AI Counsellor') {
+      if (/White-Label/i.test(title)) return TRACK_OPTIONS[counsellor][1];
+      if (/Multi-Branch/i.test(title)) return TRACK_OPTIONS[counsellor][2];
+      if (/Workshop|Mastery|Pilot/i.test(title)) return TRACK_OPTIONS[counsellor][3];
+      if (/Website|Portal|CRM/i.test(title)) return TRACK_OPTIONS[counsellor][4];
+      return TRACK_OPTIONS[counsellor][0];
+    }
+    if (/Workshop/i.test(title)) return TRACK_OPTIONS[counsellor][1];
+    if (/Teacher Fluency Programme/i.test(title)) return TRACK_OPTIONS[counsellor][2];
+    if (/Audit/i.test(title)) return TRACK_OPTIONS[counsellor][3];
+    if (/Implementation Support/i.test(title)) return TRACK_OPTIONS[counsellor][4];
+    if (/Kickstart/i.test(title)) return TRACK_OPTIONS[counsellor][5];
+    if (/Classroom Programme/i.test(title)) return TRACK_OPTIONS[counsellor][6];
+    if (/Partnership/i.test(title)) return TRACK_OPTIONS[counsellor][7];
+    return TRACK_OPTIONS[counsellor][0];
+  }
 
   function ensureModal() {
     if (modalBackdrop) return modalBackdrop;
@@ -138,56 +177,47 @@
       <div class="nx-modal-backdrop" id="nxCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="nxModalTitle">
         <div class="nx-modal">
           <button type="button" class="nx-modal-close" id="nxModalClose" aria-label="Close modal">&times;</button>
-          <span class="pill" id="nxModalBadge">School Enquiry &amp; Booking</span>
+          <span class="pill" id="nxModalBadge">Help Desk Express Routing</span>
           <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Request Details</h3>
           <p id="nxModalMeta" style="font-size:0.88rem;color:var(--nx-teal);font-weight:700;margin-top:4px;"></p>
 
           <form id="nxActivationForm" style="margin-top:14px;">
             <div class="nx-form-group">
-              <label for="nxBuyerTrack">Selected Offering / School Package *</label>
-              <select id="nxBuyerTrack" class="nx-form-input" required>
-                <option value="Classroom Fluency Kit (₹299/teacher · School Plans ₹999–₹2,999/mo)">Classroom Fluency Kit (₹299/mo per teacher • School Plans ₹999–₹2,999/mo)</option>
-                <option value="Fluency Teaching Workshop (₹7,500 Online / ₹12,500 On-site)">Fluency Teaching Workshop (₹7,500 Online • ₹12,500 On-site + travel)</option>
-                <option value="Teacher Fluency Programme (₹14,999 · 4 Weeks)">Teacher Fluency Programme (₹14,999 • 4 Weeks, up to 10 teachers)</option>
-                <option value="Classroom Fluency Audit (₹7,500 Remote / ₹12,500 On-site)">Classroom Fluency Audit (₹7,500 Remote • ₹12,500 On-site + travel)</option>
-                <option value="Classroom Implementation Support (₹4,999/mo)">Classroom Implementation Support (₹4,999/month • min. 3 months)</option>
-                <option value="Fluency Kickstart Entry Package (₹9,999)">Package: Fluency Kickstart (₹9,999 Entry Package)</option>
-                <option value="Fluency Classroom Programme Package (₹24,999)">Package: Fluency Classroom Programme (₹24,999 Recommended)</option>
-                <option value="Fluency School Partnership Package (₹39,999)">Package: Fluency School Partnership (₹39,999 3-Month Premium)</option>
-              </select>
+              <label for="nxBuyerTrack">Selected Offering *</label>
+              <select id="nxBuyerTrack" class="nx-form-input" required></select>
             </div>
             <div class="nx-form-group">
               <label for="nxBuyerName">Your Name &amp; Role *</label>
-              <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Meera Nair (Principal / English HOD)" />
+              <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Meera Nair (Principal / Director)" />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerOrg">School Name &amp; City *</label>
-              <input id="nxBuyerOrg" class="nx-form-input" type="text" required placeholder="e.g., Sunrise Public School, Bengaluru" />
+              <label for="nxBuyerOrg" id="nxBuyerOrgLabel">Institution Name &amp; City *</label>
+              <input id="nxBuyerOrg" class="nx-form-input" type="text" required placeholder="e.g., Sunrise Public School / Horizon Overseas" />
             </div>
             <div class="nx-form-group">
               <label for="nxBuyerContact">Work Email or WhatsApp Number *</label>
-              <input id="nxBuyerContact" class="nx-form-input" type="text" required placeholder="e.g., principal@school.edu.in / +91 98..." />
+              <input id="nxBuyerContact" class="nx-form-input" type="text" required placeholder="e.g., name@institution.com / +91 98..." />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerSite">Estimated English Teachers (Optional)</label>
-              <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., 10 teachers (Grades 1–10)" />
+              <label for="nxBuyerSite" id="nxBuyerSiteLabel">Website / Notes (Optional)</label>
+              <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., https://institution.com or teacher count" />
             </div>
             <button type="submit" id="nxActivationSubmit" class="btn btn-primary" style="width:100%;margin-top:18px;">
-              Submit School Request &rarr;
+              Route &amp; Submit Request &rarr;
             </button>
-            <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;">
-              Introductory launch pricing &bull; Excludes applicable GST &amp; travel
+            <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;" id="nxModalFootnote">
+              Routed directly to your dedicated specialist AI counsellor queue
             </p>
           </form>
 
           <div id="nxActivationSuccess" style="display:none;margin-top:16px;">
             <div class="notice-box" style="margin-top:0;">
-              <strong>Request Received!</strong> The Nexabroad team has logged your school request.
+              <strong>Routed Successfully!</strong> Your enquiry has been assigned to our <span id="nxSuccessTrackName">Specialist AI Counsellor</span>.
             </div>
             <p style="font-size:0.9rem;color:var(--nx-text);margin-bottom:16px;" id="nxSuccessCopy"></p>
             <div style="display:flex;flex-direction:column;gap:10px;">
               <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Book 15-Min Discussion Slot &rarr;</button>
-              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email School Desk (info@nexabroad.com)</a>
+              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email Help Desk (info@nexabroad.com)</a>
             </div>
           </div>
         </div>
@@ -208,17 +238,17 @@
 
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const track = document.getElementById('nxBuyerTrack').value;
+      const offering = document.getElementById('nxBuyerTrack').value;
       const name = document.getElementById('nxBuyerName').value.trim();
       const org = document.getElementById('nxBuyerOrg').value.trim();
       const contact = document.getElementById('nxBuyerContact').value.trim();
-      const teachers = document.getElementById('nxBuyerSite').value.trim() || 'Not specified';
+      const extra = document.getElementById('nxBuyerSite').value.trim() || 'Not specified';
       if (!name || !org || !contact) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting Request...';
+      submitBtn.textContent = 'Routing to Specialist...';
 
-      const summary = `SCHOOL CLASSROOM FLUENCY REQUEST: Offering="${track}" | SelectedPlan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | School="${org}" | Contact="${contact}" | Teachers="${teachers}"`;
+      const summary = `B2B HELP DESK ROUTING REQUEST: TargetCounsellor="${activePlan.counsellor}" | Offering="${offering}" | Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Organisation="${org}" | Contact="${contact}" | Extra="${extra}"`;
       try {
         await fetch(NEXA_API, {
           method: 'POST',
@@ -231,46 +261,60 @@
 
       form.style.display = 'none';
       successBox.style.display = 'block';
+      document.getElementById('nxSuccessTrackName').textContent = activePlan.counsellor;
       document.getElementById('nxSuccessCopy').textContent =
-        `Thank you, ${name}. Your "${activePlan.title}" enquiry for ${org} has been logged. Book a quick discussion slot below or email info@nexabroad.com.`;
+        `Thank you, ${name}. Your "${offering}" enquiry for ${org} has been routed to our ${activePlan.counsellor}. Pick a 15-minute slot below or email info@nexabroad.com.`;
       document.getElementById('nxSuccessMailLink').href =
-        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[Nexabroad School Request] ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
+        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[' + activePlan.counsellor + '] ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
       document.getElementById('nxSuccessBookBtn').onclick = () => {
         modalBackdrop.classList.remove('is-open');
         if (window.openNexaBooking) {
-          window.openNexaBooking(`I just submitted a school enquiry for ${activePlan.title} (${org}, ${contact}). Please show available 15-minute briefing slots.`);
+          window.openNexaBooking(`Route me to ${activePlan.counsellor}. I submitted a request for ${offering} (${org}, ${contact}). Please show available 15-minute briefing slots.`);
         }
       };
 
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Submit School Request';
+      submitBtn.textContent = 'Route & Submit Request';
     });
 
     return modalBackdrop;
   }
 
-  window.openPlanCheckout = function (title, meta, defaultTrack) {
-    let matchedTrack = defaultTrack;
-    if (!matchedTrack && title) {
-      if (/Workshop/i.test(title)) matchedTrack = 'Fluency Teaching Workshop (₹7,500 Online / ₹12,500 On-site)';
-      else if (/Teacher Fluency Programme/i.test(title)) matchedTrack = 'Teacher Fluency Programme (₹14,999 · 4 Weeks)';
-      else if (/Audit/i.test(title)) matchedTrack = 'Classroom Fluency Audit (₹7,500 Remote / ₹12,500 On-site)';
-      else if (/Implementation Support/i.test(title)) matchedTrack = 'Classroom Implementation Support (₹4,999/mo)';
-      else if (/Kickstart/i.test(title)) matchedTrack = 'Fluency Kickstart Entry Package (₹9,999)';
-      else if (/Classroom Programme/i.test(title)) matchedTrack = 'Fluency Classroom Programme Package (₹24,999)';
-      else if (/Partnership/i.test(title)) matchedTrack = 'Fluency School Partnership Package (₹39,999)';
-      else matchedTrack = 'Classroom Fluency Kit (₹299/teacher · School Plans ₹999–₹2,999/mo)';
-    }
+  window.openPlanCheckout = function (title, meta, explicitCounsellor) {
+    const isStudyAbroad = explicitCounsellor === 'Study-Abroad AI Counsellor'
+      || (/Study Abroad|White-Label|Counsellor Mastery|Consultancy/i.test(title || '') && !/Classroom Fluency|Kickstart|Partnership/i.test(title || ''))
+      || (/consultanc/i.test(window.location.pathname) && explicitCounsellor !== 'K-12 AI Counsellor');
+
+    const counsellor = isStudyAbroad ? 'Study-Abroad AI Counsellor' : 'K-12 AI Counsellor';
+    const optionValue = inferOptionValue(counsellor, title || '');
+
     activePlan = {
-      title: title || 'Nexabroad Classroom Fluency Kit',
-      meta: meta || '₹299/mo per teacher • School Plans ₹999–₹2,999/mo (Excl. GST)',
-      defaultTrack: matchedTrack || 'Classroom Fluency Kit (₹299/teacher · School Plans ₹999–₹2,999/mo)',
+      title: title || (isStudyAbroad ? 'AI Helpdesk for Study Abroad' : 'Nexabroad Classroom Fluency Kit'),
+      meta: meta || (isStudyAbroad ? '14-Day Free Trial • ₹2,999/mo after trial' : 'Introductory Launch Price • Excl. GST'),
+      counsellor,
+      optionValue,
     };
+
     const modal = ensureModal();
+    document.getElementById('nxModalBadge').textContent = `Routed to • ${counsellor}`;
     document.getElementById('nxModalTitle').textContent = activePlan.title;
     document.getElementById('nxModalMeta').textContent = activePlan.meta;
+    document.getElementById('nxBuyerOrgLabel').textContent = isStudyAbroad ? 'Consultancy / Agency Name *' : 'School Name & City *';
+    document.getElementById('nxBuyerOrg').placeholder = isStudyAbroad ? 'e.g., Horizon Overseas Education, Hyderabad' : 'e.g., Sunrise Public School, Bengaluru';
+    document.getElementById('nxBuyerSiteLabel').textContent = isStudyAbroad ? 'Agency Website URL (Optional)' : 'Estimated English Teachers (Optional)';
+    document.getElementById('nxBuyerSite').placeholder = isStudyAbroad ? 'e.g., https://horizonoverseas.com' : 'e.g., 10 English teachers (Grades 1–10)';
+    document.getElementById('nxModalFootnote').textContent = isStudyAbroad
+      ? 'Zero setup fee • Helpdesk live in 24 hours'
+      : 'Introductory launch pricing • Excludes applicable GST & on-site travel';
+
     const trackSel = document.getElementById('nxBuyerTrack');
-    if (trackSel) trackSel.value = activePlan.defaultTrack;
+    if (trackSel) {
+      trackSel.innerHTML = TRACK_OPTIONS[counsellor]
+        .map((opt) => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`)
+        .join('');
+      trackSel.value = optionValue;
+    }
+
     document.getElementById('nxActivationForm').style.display = 'block';
     document.getElementById('nxActivationSuccess').style.display = 'none';
     modal.classList.add('is-open');
