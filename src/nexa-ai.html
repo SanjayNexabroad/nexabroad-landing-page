@@ -49,8 +49,8 @@
       </nav>
       <div class="header-cta-group">
         <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle colour theme"></button>
-        <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaChat()">Chat with Nexa</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.openNexaBooking()">Start 14-Day Trial</button>
+        <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaChat()">Nexa Help Desk</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.openPlanCheckout('Nexa AI Starter SaaS', '14-Day Free Trial • ₹2,999/mo after trial • No Setup Fee')">Start 14-Day Trial</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -99,23 +99,23 @@
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Nexa live conversation flow preview">
+        <aside class="hero-card" aria-label="Nexa Help Desk routing preview">
           <div class="hero-card-top">
-            <span>Nexa Solutions Advisor &bull; LIVE</span>
-            <span class="pill" style="background:rgba(0,168,150,.22);color:#5EEAD4;">gpt-4o-mini + FastAPI</span>
+            <span>Nexa Help Desk &bull; LIVE</span>
+            <span class="pill" style="background:rgba(0,168,150,.22);color:#5EEAD4;">Routes to 2 AI Counsellors</span>
           </div>
           <div class="hero-card-body">
             <div class="hero-bubble">
-              <strong>Nexa:</strong> Welcome! Are you inquiring for a Study-Abroad Consultancy or a K–12 School?
+              <strong>Help Desk:</strong> Tell me what your institution needs and I'll connect you with our Study-Abroad or K–12 AI Counsellor.
             </div>
             <div class="hero-bubble is-user">
               We run a study-abroad agency and lose leads after 6 PM.
             </div>
             <div class="hero-bubble">
-              <strong>Nexa:</strong> I can book a 20-min Google Meet demo with Sanjay Rai. Pick an open slot below:
+              <strong>Study-Abroad AI Counsellor:</strong> I can set up your 14-day trial (₹2,999/mo) and book an onboarding slot right now:
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
-                <button type="button" class="btn btn-primary btn-sm" onclick="window.openNexaBooking()">Book Live Now</button>
-                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaChat('Tell me how Nexa handles custom brochure knowledge bases.')">Ask About RAG</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.openNexaBooking('Route me to the Study-Abroad AI Counsellor to book a demo.')">Route &amp; Book Now</button>
+                <button type="button" class="btn btn-outline-navy btn-sm" onclick="window.openNexaChat('Route me to the K-12 AI Counsellor instead.')">Try K–12 Track</button>
               </div>
             </div>
           </div>
@@ -139,9 +139,9 @@
             <p>Nexa answers strictly from your uploaded brochures, fee structures, admissions dates, and eligibility guidelines stored in PostgreSQL—never making up fake policies.</p>
           </article>
           <article class="card">
-            <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Automated Triage</span>
-            <h3>Instant Lead Qualification</h3>
-            <p>Automatically captures prospect name, work email, organization type (Consultancy vs. K–12), and intent before handing them over to your admissions desk.</p>
+            <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Help Desk + 2 Specialist Counsellors</span>
+            <h3>Intelligent Triage &amp; Routing</h3>
+            <p>Our Help Desk understands visitor requirements first, then routes Study-Abroad queries and K–12 parent/school queries to dedicated specialist AI counsellors—booking slots on the right calendar.</p>
           </article>
           <article class="card">
             <span class="pill" style="align-self:flex-start;margin-bottom:12px;">Zero Friction</span>
@@ -239,7 +239,7 @@
               <li>Reseller &amp; agency multi-tenant deployments</li>
               <li>Custom domain &amp; CRM webhook integrations</li>
               <li>Upcoming client lead dashboard &amp; WhatsApp roadmap</li>
-              <li>Dedicated onboarding with Sanjay Rai</li>
+              <li>Dedicated specialist counsellor onboarding</li>
             </ul>
             <div class="card-footer" style="border-top:0;">
               <button type="button" class="btn btn-outline-navy" style="width:100%;" onclick="window.openPlanCheckout('Enterprise / Reseller Nexa AI', 'Custom Multi-Branch &amp; Domain Integrations')">Request Enterprise Scope</button>

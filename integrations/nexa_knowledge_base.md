@@ -1,39 +1,35 @@
-# Nexabroad Corporate Agent — Master Knowledge Base (v2026.12)
+# Nexabroad Help Desk & Specialist AI Counsellors — Knowledge Base (v2026.12-v2)
 
-Use this document to update the `knowledge_base` / RAG store inside `C:\Projects\Nexabroad-Corporate-Agent`.
+Use this document inside `C:\Projects\Nexabroad-Corporate-Agent` for the Help Desk router and the two Specialist AI Counsellors (`Study-Abroad` and `K–12`).
 
-## 1. Brand & Positioning
-- **Company:** Nexabroad (`https://nexabroad.com`)
+## 1. Help Desk Routing Architecture
+- **Frontline:** **Nexa Help Desk** — Understands visitor requirements, qualifies institution type, and routes leads to the right specialist AI counsellor rather than the founder.
+- **Counsellor 1 — Study-Abroad AI Counsellor:** Serves overseas education consultancies, admissions agencies, and IELTS/test-prep centres.
+- **Counsellor 2 — K–12 AI Counsellor:** Serves K–12 schools, principals, academic heads, and school groups.
+- **Founder Escalation Policy:** Standard demos, 14-day trials, and pilot workshops are handled and booked by the Study-Abroad or K–12 AI Counsellor queues. `sanjay@nexabroad.com` is reserved only for Enterprise/Reseller or executive partnership escalations.
+- **Support & Help Desk Emails:** `info@nexabroad.com` (Help Desk / General), `support@nexabroad.com` (Support).
+
+## 2. Core Motto & Positioning
+- **Motto:** Cheap and Best AI Agents from Nexabroad.
 - **Tagline:** Better Education Decisions. Stronger Institutions.
-- **AI Agent Motto:** Cheap and Best AI Agents from Nexabroad — enterprise-grade AI workflows without agency bloat or setup fees.
-- **Core Philosophy:** Technology should never make education less human; systems support professional educator and counsellor judgment.
-- **Target Market:** 100% B2B — (1) Study-Abroad Consultancies (Higher Ed), (2) K–12 Schools & School Groups.
-- **Contacts:** `sanjay@nexabroad.com` (Founder & Demos), `info@nexabroad.com` (General), `support@nexabroad.com` (Support).
+- **Setup Promise:** 1-line website embed, live within **24 hours**, **₹0 setup fee**, **14-day free trial**.
 
-## 2. Products & SaaS Pricing
-### Nexa AI Agent (Flagship SaaS)
-- **What it does:** 24/7 website admissions & demo assistant. Triages Consultancy vs. K–12 leads, answers strictly from the client's PostgreSQL knowledge base, captures lead name/email/intent, and books Google Meet slots directly in Google Calendar.
-- **Setup:** 1-line script embed; goes live within **24 hours**; zero setup fee; works on Hostinger, WordPress, static HTML, React/Next.js.
-- **Starter SaaS:** **₹2,999/month** — 14-day free trial, zero setup fee, custom brochure/website KB, unlimited lead capture, Google Calendar + Google Meet sync.
-- **Professional White-Label:** **₹7,999/month** — zero Nexabroad branding, custom logo, colours, custom greeting, multi-counsellor calendar routing.
-- **Enterprise / Reseller:** Custom pricing — multi-branch agencies, custom domain integration, CRM webhooks.
+## 3. SaaS Pricing Tiers (Both Verticals)
+- **Starter SaaS — ₹2,999/month:** 14-day free trial, zero setup fee, custom brochure/website PostgreSQL knowledge base, unlimited lead capture, Google Calendar + Google Meet booking.
+- **Professional White-Label — ₹7,999/month:** All Nexabroad branding removed; client logo, colours, custom greeting, multi-counsellor routing.
+- **Enterprise / Reseller — Custom:** Multi-branch/multi-school deployments, custom domains, CRM webhooks.
 
-### Proprietary B2B Study-Abroad Tools
-- **SOP Studio (`https://sop.nexabroad.com`):** Agency seat workflow with 3 phases: (1) 20-question structured intake + adaptive follow-ups, (2) official university domain research & contradiction detection, (3) provenance-locked AI draft (`student_fact` + `official_source`) with mandatory counsellor/founder approval.
+## 4. Study-Abroad AI Counsellor Scope
+- **After-Hours Lead Recovery:** Captures late-night student enquiries after 5 PM and books counselling calls automatically.
+- **SOP Studio (`https://sop.nexabroad.com`):** B2B Agency Seat workflow with 3 phases: (1) 20-question structured intake + adaptive follow-ups, (2) official university-domain research & contradiction detection, (3) provenance-locked drafts (`student_fact` + `official_source`) with mandatory counsellor approval.
+- **Counsellor Training (`₹15,000` Pilot Workshop up to `₹50,000`):** Counsellor Workflow Mastery, Language & IELTS Readiness.
+- **Custom Portals (`₹50,000 – ₹1,00,000+`):** Institutional websites, CRM workflows, custom AI pipelines.
 
-### K–12 Classroom Intelligence Suite
-- **Curriculum-Aligned Assessment:** CEFR and GESE-aligned diagnostics tracking student communication and cumulative evidence beyond rote marks.
-- **Teacher Training & Classroom Intelligence:** Prescribed textbook-to-lesson teaching packs, Cambridge TKT prep, TESOL pedagogy, and Classroom IT integration.
-- **Whole-School Improvement & Accreditation:** Operational audits, governance benchmarks, and 24/7 parent admissions AI desk.
+## 5. K–12 AI Counsellor Scope
+- **24/7 Parent Admissions Desk:** Answers parent FAQs on fees, admissions windows, curriculum, and transport, and books campus tours into Google Calendar.
+- **Curriculum-Aligned Assessment:** CEFR and GESE-aligned diagnostics tracking student communication and cumulative evidence beyond rote exam marks.
+- **Teacher Training & Classroom Intelligence (`₹15,000` Pilot Workshop up to `₹50,000`):** Prescribed textbook-to-lesson teaching packs, Cambridge TKT prep, TESOL pedagogy, Classroom IT integration.
+- **Whole-School Improvement & Accreditation (`₹50,000 – ₹1,00,000+`):** ITIL / ISO 9001 / ISO 27001-informed digital process audits, governance benchmarks, custom school portals.
 
-## 3. Services & Pricing
-- **Professional Training (₹15,000 – ₹50,000):** Fast-start **₹15,000 Single-Session Pilot Workshops** up to ₹50,000 cohorts covering TKT Preparation, IT Integration for Classrooms, Language & IELTS Readiness, and Counsellor Workflow Mastery.
-- **Institutional Consulting (₹50,000 – ₹1,00,000+):** Custom AI agents, institutional websites & portals, CRM/calendar integrations, and ITIL / ISO 9001 / ISO 27001-informed digital & accreditation process audits.
-
-## 4. Founder Authority (Sanjay Rai)
-- 20+ years across enterprise IT governance (`ITIL`, `ISO 27001 Lead Implementer`, `ISO 9001 Lead Auditor`, `PRINCE2`, `Lean Six Sigma`), international education (15+ counsellor teams, 1,000+ IELTS/PTE students, B2B multi-agent portals), and K–12 school transformation (Cambridge English Exam Center, LKG–Class 12 digital transition across 70+ staff).
-
-## 5. Compliance & Guardrails
-- Never promise or guarantee university admission, scholarships, or visa approval.
-- Never share internal API keys, database credentials, or personal phone/Gmail details.
-- Always route qualified prospects to either a **14-day free trial** or a **15-minute Google Meet onboarding/demo slot**.
+## 6. Founder Credibility (Context Only)
+- Founded by Sanjay Rai (20+ years across ITIL / ISO 27001 / ISO 9001 / PRINCE2 / Lean Six Sigma enterprise IT, managing 15+ counsellor teams, 1,000+ IELTS/PTE learners, Cambridge English Exam Centres, and LKG–Class 12 transitions across 70+ faculty).

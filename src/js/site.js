@@ -123,10 +123,14 @@
     if (icon) icon.textContent = isOpen ? '-' : '+';
   });
 
-  // 7. Express Plan Activation & Trial Modal (captures lead directly to live Nexa API)
+  // 7. Express Plan Activation & Help Desk Routing Modal
   const NEXA_API = 'https://nexabroad-agent-api.onrender.com/api/chat';
   let modalBackdrop = null;
-  let activePlan = { title: 'Nexa AI Starter SaaS', meta: '14-Day Free Trial (INR 2,999/mo after trial)' };
+  let activePlan = {
+    title: 'Nexa AI Starter SaaS',
+    meta: '14-Day Free Trial (INR 2,999/mo after trial)',
+    defaultTrack: 'Study-Abroad AI Counsellor'
+  };
 
   function ensureModal() {
     if (modalBackdrop) return modalBackdrop;
@@ -134,11 +138,19 @@
       <div class="nx-modal-backdrop" id="nxCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="nxModalTitle">
         <div class="nx-modal">
           <button type="button" class="nx-modal-close" id="nxModalClose" aria-label="Close modal">&times;</button>
-          <span class="pill" id="nxModalBadge">Instant Trial Activation</span>
+          <span class="pill" id="nxModalBadge">Help Desk Express Routing</span>
           <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Activate Your Plan</h3>
           <p id="nxModalMeta" style="font-size:0.88rem;color:var(--nx-teal);font-weight:700;margin-top:4px;"></p>
 
           <form id="nxActivationForm" style="margin-top:14px;">
+            <div class="nx-form-group">
+              <label for="nxBuyerTrack">Route To Specialist AI Counsellor *</label>
+              <select id="nxBuyerTrack" class="nx-form-input" required>
+                <option value="Study-Abroad AI Counsellor">Study-Abroad AI Counsellor (Overseas Ed Consultancy)</option>
+                <option value="K-12 AI Counsellor">K-12 AI Counsellor (School / School Group)</option>
+                <option value="Study-Abroad & K-12 Counsellors">Both / Multi-Division Institution</option>
+              </select>
+            </div>
             <div class="nx-form-group">
               <label for="nxBuyerName">Your Name *</label>
               <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Priya Sharma" />
@@ -156,7 +168,7 @@
               <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., https://yourinstitution.com" />
             </div>
             <button type="submit" id="nxActivationSubmit" class="btn btn-primary" style="width:100%;margin-top:18px;">
-              Confirm &amp; Activate Now &rarr;
+              Route &amp; Activate Now &rarr;
             </button>
             <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;">
               Zero setup fee &bull; Live on your website within 24 hours &bull; Cancel anytime
@@ -165,12 +177,12 @@
 
           <div id="nxActivationSuccess" style="display:none;margin-top:16px;">
             <div class="notice-box" style="margin-top:0;">
-              <strong>Request Received!</strong> Your activation details have been logged directly with Nexabroad.
+              <strong>Routed Successfully!</strong> The Nexabroad Help Desk has assigned your request to the selected specialist AI counsellor.
             </div>
             <p style="font-size:0.9rem;color:var(--nx-text);margin-bottom:16px;" id="nxSuccessCopy"></p>
             <div style="display:flex;flex-direction:column;gap:10px;">
-              <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Pick Onboarding Slot in Calendar &rarr;</button>
-              <a id="nxSuccessMailLink" href="mailto:sanjay@nexabroad.com" class="btn btn-outline-navy">Email Direct to sanjay@nexabroad.com</a>
+              <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Book Slot With Specialist Counsellor &rarr;</button>
+              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email Help Desk (info@nexabroad.com)</a>
             </div>
           </div>
         </div>
@@ -191,6 +203,7 @@
 
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
+      const track = document.getElementById('nxBuyerTrack').value;
       const name = document.getElementById('nxBuyerName').value.trim();
       const org = document.getElementById('nxBuyerOrg').value.trim();
       const contact = document.getElementById('nxBuyerContact').value.trim();
@@ -198,9 +211,9 @@
       if (!name || !org || !contact) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting Request...';
+      submitBtn.textContent = 'Routing to Specialist...';
 
-      const summary = `B2B EXPRESS ACTIVATION REQUEST: Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Organisation="${org}" | Contact="${contact}" | Website="${site}"`;
+      const summary = `B2B HELP DESK ROUTING REQUEST: TargetCounsellor="${track}" | Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Organisation="${org}" | Contact="${contact}" | Website="${site}"`;
       try {
         await fetch(NEXA_API, {
           method: 'POST',
@@ -214,31 +227,36 @@
       form.style.display = 'none';
       successBox.style.display = 'block';
       document.getElementById('nxSuccessCopy').textContent =
-        `Thank you, ${name}. We have queued "${activePlan.title}" for ${org}. Book a 15-minute onboarding slot now to go live within 24 hours.`;
+        `Thank you, ${name}. Your "${activePlan.title}" request for ${org} has been routed to our ${track}. Select an onboarding slot below to go live within 24 hours.`;
       document.getElementById('nxSuccessMailLink').href =
-        `mailto:sanjay@nexabroad.com?subject=${encodeURIComponent('Activate: ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
+        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[' + track + '] Activate: ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
       document.getElementById('nxSuccessBookBtn').onclick = () => {
         modalBackdrop.classList.remove('is-open');
         if (window.openNexaBooking) {
-          window.openNexaBooking(`I just submitted activation for ${activePlan.title} (${org}, ${contact}). Please show onboarding slots.`);
+          window.openNexaBooking(`Route me to ${track}. I just submitted activation for ${activePlan.title} (${org}, ${contact}). Please show available onboarding slots.`);
         }
       };
 
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Confirm & Activate Now';
+      submitBtn.textContent = 'Route & Activate Now';
     });
 
     return modalBackdrop;
   }
 
-  window.openPlanCheckout = function (title, meta) {
+  window.openPlanCheckout = function (title, meta, defaultTrack) {
+    const inferredTrack = defaultTrack
+      || (/k-?12|school/i.test(document.title) ? 'K-12 AI Counsellor' : 'Study-Abroad AI Counsellor');
     activePlan = {
       title: title || 'Nexa AI Starter SaaS',
       meta: meta || '14-Day Free Trial (INR 2,999/mo after trial)',
+      defaultTrack: inferredTrack,
     };
     const modal = ensureModal();
     document.getElementById('nxModalTitle').textContent = activePlan.title;
     document.getElementById('nxModalMeta').textContent = activePlan.meta;
+    const trackSel = document.getElementById('nxBuyerTrack');
+    if (trackSel) trackSel.value = activePlan.defaultTrack;
     document.getElementById('nxActivationForm').style.display = 'block';
     document.getElementById('nxActivationSuccess').style.display = 'none';
     modal.classList.add('is-open');
@@ -251,6 +269,6 @@
   if (Array.isArray(window.__nxCheckoutPending)) {
     const args = window.__nxCheckoutPending;
     window.__nxCheckoutPending = null;
-    window.openPlanCheckout(args[0], args[1]);
+    window.openPlanCheckout(args[0], args[1], args[2]);
   }
 })();

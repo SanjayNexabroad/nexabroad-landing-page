@@ -7,22 +7,22 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="I represent a Study-Abroad Consultancy. Tell me about Nexa AI and SOP Studio.">Study-Abroad Consultancy</button>
-      <button type="button" class="nexa-chip" data-chip="I represent a K-12 School. How can Nexa automate parent inquiries and teacher training?">K-12 School</button>
-      <button type="button" class="nexa-chip" data-chip="Tell me about the \u20B92,999/month Starter AI Agent and 14-day free trial.">Pricing (\u20B92,999/mo)</button>
-      <button type="button" class="nexa-chip" data-chip="I would like to book a 15-minute live demo right away.">Book Live Demo</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore Nexa AI and SOP Studio for our consultancy.">Study-Abroad Counsellor</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore parent admissions AI, assessment, or teacher training for our school.">K-12 AI Counsellor</button>
+      <button type="button" class="nexa-chip" data-chip="Help me compare plans (\u20B92,999/mo Starter vs \u20B97,999/mo White-Label) and connect me to the right specialist counsellor.">Pricing (\u20B92,999/mo)</button>
+      <button type="button" class="nexa-chip" data-chip="I would like to book a demo with the appropriate specialist AI counsellor.">Book Specialist Demo</button>
     </div>
   `;
 
   const widgetHTML = `
     <div id="nexa-widget-container">
-      <div id="nexa-teaser">AI Agents from \u20B92,999/mo \u2022 Book a Demo \uD83D\uDC4B</div>
+      <div id="nexa-teaser">Nexabroad Help Desk \u2022 Route to K-12 or Study-Abroad AI \uD83D\uDC4B</div>
       
-      <button id="nexa-chat-button" aria-label="Chat with Nexa Solutions Advisor">
+      <button id="nexa-chat-button" aria-label="Open Nexa Help Desk">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       </button>
 
-      <div id="nexa-chat-window" role="dialog" aria-label="Nexa Solutions Advisor">
+      <div id="nexa-chat-window" role="dialog" aria-label="Nexa Help Desk">
         <div id="nexa-chat-header">
           <div class="nexa-header-info">
             <div class="nexa-avatar-container">
@@ -30,15 +30,15 @@
               <span class="nexa-status-dot"></span>
             </div>
             <div>
-              <h3>Nexa Solutions Advisor</h3>
-              <p>Online \u2022 Replies Instantly</p>
+              <h3>Nexa Help Desk</h3>
+              <p>Routes to K-12 &amp; Study-Abroad Counsellors</p>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="nexa-action-btn" id="nexa-restart-btn" title="Restart Chat" aria-label="Restart Chat">
+            <button class="nexa-action-btn" id="nexa-restart-btn" title="Restart Help Desk" aria-label="Restart Help Desk">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
             </button>
-            <button class="nexa-action-btn" id="nexa-close-btn" title="Close" aria-label="Close Chat">
+            <button class="nexa-action-btn" id="nexa-close-btn" title="Close" aria-label="Close Help Desk">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
@@ -46,19 +46,19 @@
         
         <div id="nexa-chat-body">
           <div class="nexa-message bot">
-            Welcome to Nexabroad! Are you inquiring for a <strong>Study-Abroad Consultancy</strong> or a <strong>K-12 School</strong>? Tap an option or ask anything below.
+            Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution's requirements and I'll route you directly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
           </div>
           ${quickRepliesHTML}
         </div>
         
         <div id="nexa-chat-input-area">
-          <input type="text" id="nexa-chat-input" placeholder="Ask Nexa anything..." autocomplete="off">
+          <input type="text" id="nexa-chat-input" placeholder="Describe your institution's needs..." autocomplete="off">
           <button id="nexa-send-btn" aria-label="Send message">
              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </button>
         </div>
         
-        <div id="nexa-branding">\u26A1 Powered by <strong>Nexabroad AI</strong></div>
+        <div id="nexa-branding">\u26A1 Powered by <strong>Nexabroad AI Help Desk</strong></div>
       </div>
     </div>
   `;
@@ -76,7 +76,7 @@
 
   const initialGreeting = `
     <div class="nexa-message bot">
-      Welcome to Nexabroad! Are you inquiring for a <strong>Study-Abroad Consultancy</strong> or a <strong>K-12 School</strong>? Tap an option or ask anything below.
+      Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution's requirements and I'll route you directly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
     </div>
     ${quickRepliesHTML}
   `;
@@ -154,17 +154,15 @@
     sendBtn.disabled = true;
     showTyping();
 
-    // Give Render cold-starts clear feedback if response takes >4 seconds
     const slowTimer = setTimeout(() => {
       const typingDiv = document.getElementById('nexa-typing-indicator');
       if (typingDiv) {
-        typingDiv.innerHTML = '<small style="color:var(--nexa-text);font-size:12px;">Waking up Nexa AI...</small>';
+        typingDiv.innerHTML = '<small style="color:var(--nexa-text);font-size:12px;">Connecting to specialist counsellor...</small>';
       }
     }, 4000);
 
-    // Attach lightweight page context on first turn only, preserving { message, history } API contract
     const outboundMessage = chatHistory.length === 0
-      ? `${text}\n[Visitor Page: ${pageLabel}]`
+      ? `${text}\n[Help Desk Context - Visitor Page: ${pageLabel}]`
       : text;
 
     try {
@@ -185,7 +183,7 @@
     } catch (error) {
       clearTimeout(slowTimer);
       hideTyping();
-      appendMessage('bot', "I'm having trouble connecting right now. You can start your 14-day free trial or reach Sanjay directly at sanjay@nexabroad.com.");
+      appendMessage('bot', "The Help Desk server is temporarily unreachable. You can submit the Express Activation form on the page or email info@nexabroad.com.");
     } finally {
       isAwaitingResponse = false;
       sendBtn.disabled = false;
@@ -234,7 +232,7 @@
       chatWindow.style.display = 'flex';
       const prompt = (typeof contextPrompt === 'string' && contextPrompt.trim())
         ? contextPrompt.trim()
-        : "I would like to book a demo right away.";
+        : "Please route me to the right specialist AI counsellor (Study-Abroad or K-12) and show available demo slots.";
       setTimeout(() => sendMessage(prompt), 300);
     }
   };
