@@ -7,7 +7,7 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore the AI Helpdesk for Study Abroad and SOP Studio.">AI Helpdesk for Study Abroad</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore the AI Helpdesk for Study Abroad and counsellor training.">AI Helpdesk for Study Abroad</button>
       <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore the AI Helpdesk for K-12, assessment, or teacher training for our school.">AI Helpdesk for K-12</button>
       <button type="button" class="nexa-chip" data-chip="Help me compare AI Helpdesk plans (\u20B92,999/mo Starter vs \u20B97,999/mo White-Label) and route me to the right specialist counsellor.">Pricing (\u20B92,999/mo)</button>
       <button type="button" class="nexa-chip" data-chip="I would like to book a demo with the appropriate specialist AI counsellor.">Book Specialist Demo</button>

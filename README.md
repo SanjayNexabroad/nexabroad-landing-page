@@ -8,7 +8,7 @@ Clean, `$0/mo` static B2B website for **Nexabroad** — serving **Study-Abroad C
 src/
 ├── index.html                  # B2B Executive Homepage + Interactive Intelligence Sandbox
 ├── nexa-ai.html                # Two AI Helpdesks (K-12 & Study Abroad) + Revenue Calculator + Pricing
-├── consultancies.html          # Study-Abroad Consultancy Suite (AI Helpdesk, SOP Studio, Training)
+├── consultancies.html          # Study-Abroad Consultancy Suite (AI Helpdesk, Training, Portals)
 ├── k12.html                    # K–12 Schools (AI Helpdesk for K-12, Assessment, Teacher PD, Audits)
 ├── services.html               # Professional Training (₹15k–₹50k) & Institutional Consulting (₹50k–₹1L+)
 ├── founder.html                # About Sanjay Rai

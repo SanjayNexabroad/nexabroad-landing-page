@@ -25,7 +25,6 @@ Use this document inside `C:\Projects\Nexabroad-Corporate-Agent` for the Help De
 
 ## 4. Study-Abroad AI Counsellor Scope
 - **AI Helpdesk for Study Abroad (After-Hours Lead Recovery):** Captures late-night student enquiries after 5 PM and books counselling calls automatically.
-- **SOP Studio (`https://sop.nexabroad.com`):** B2B Agency Seat workflow with 3 phases: (1) 20-question structured intake + adaptive follow-ups, (2) official university-domain research & contradiction detection, (3) provenance-locked drafts (`student_fact` + `official_source`) with mandatory counsellor approval.
 - **Counsellor Training (`₹15,000` Pilot Workshop up to `₹50,000`):** Counsellor Workflow Mastery, Language & IELTS Readiness.
 - **Institutional Websites & CRM Consulting (`₹50,000 – ₹1,00,000+`):** Consultancy websites, student portals, CRM workflows, and Helpdesk onboarding.
 
