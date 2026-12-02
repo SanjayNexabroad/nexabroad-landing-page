@@ -144,11 +144,11 @@
 
           <form id="nxActivationForm" style="margin-top:14px;">
             <div class="nx-form-group">
-              <label for="nxBuyerTrack">Route To Specialist AI Counsellor *</label>
+              <label for="nxBuyerTrack">Helpdesk Track &amp; Specialist AI Counsellor *</label>
               <select id="nxBuyerTrack" class="nx-form-input" required>
-                <option value="Study-Abroad AI Counsellor">Study-Abroad AI Counsellor (Overseas Ed Consultancy)</option>
-                <option value="K-12 AI Counsellor">K-12 AI Counsellor (School / School Group)</option>
-                <option value="Study-Abroad & K-12 Counsellors">Both / Multi-Division Institution</option>
+                <option value="Study-Abroad AI Counsellor">AI Helpdesk for Study Abroad (Study-Abroad AI Counsellor)</option>
+                <option value="K-12 AI Counsellor">AI Helpdesk for K-12 (K-12 AI Counsellor)</option>
+                <option value="Study-Abroad & K-12 Counsellors">Both Helpdesks / Multi-Division Institution</option>
               </select>
             </div>
             <div class="nx-form-group">
@@ -248,7 +248,7 @@
     const inferredTrack = defaultTrack
       || (/k-?12|school/i.test(document.title) ? 'K-12 AI Counsellor' : 'Study-Abroad AI Counsellor');
     activePlan = {
-      title: title || 'Nexa AI Starter SaaS',
+      title: title || 'Nexa AI Helpdesk Starter SaaS',
       meta: meta || '14-Day Free Trial (INR 2,999/mo after trial)',
       defaultTrack: inferredTrack,
     };

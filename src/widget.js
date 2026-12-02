@@ -7,16 +7,16 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore Nexa AI and SOP Studio for our consultancy.">Study-Abroad Counsellor</button>
-      <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore parent admissions AI, assessment, or teacher training for our school.">K-12 AI Counsellor</button>
-      <button type="button" class="nexa-chip" data-chip="Help me compare plans (\u20B92,999/mo Starter vs \u20B97,999/mo White-Label) and connect me to the right specialist counsellor.">Pricing (\u20B92,999/mo)</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore the AI Helpdesk for Study Abroad and SOP Studio.">AI Helpdesk for Study Abroad</button>
+      <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore the AI Helpdesk for K-12, assessment, or teacher training for our school.">AI Helpdesk for K-12</button>
+      <button type="button" class="nexa-chip" data-chip="Help me compare AI Helpdesk plans (\u20B92,999/mo Starter vs \u20B97,999/mo White-Label) and route me to the right specialist counsellor.">Pricing (\u20B92,999/mo)</button>
       <button type="button" class="nexa-chip" data-chip="I would like to book a demo with the appropriate specialist AI counsellor.">Book Specialist Demo</button>
     </div>
   `;
 
   const widgetHTML = `
     <div id="nexa-widget-container">
-      <div id="nexa-teaser">Nexabroad Help Desk \u2022 Route to K-12 or Study-Abroad AI \uD83D\uDC4B</div>
+      <div id="nexa-teaser">Nexabroad Help Desk \u2022 K-12 &amp; Study-Abroad AI Helpdesks \uD83D\uDC4B</div>
       
       <button id="nexa-chat-button" aria-label="Open Nexa Help Desk">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
@@ -46,7 +46,7 @@
         
         <div id="nexa-chat-body">
           <div class="nexa-message bot">
-            Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution's requirements and I'll route you directly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
+            Welcome to the <strong>Nexabroad Help Desk</strong>. Looking for our <strong>AI Helpdesk for K-12</strong> or <strong>AI Helpdesk for Study Abroad</strong>? Share your institution's requirements and I'll route you to the matching specialist AI counsellor.
           </div>
           ${quickRepliesHTML}
         </div>
@@ -76,7 +76,7 @@
 
   const initialGreeting = `
     <div class="nexa-message bot">
-      Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution's requirements and I'll route you directly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
+      Welcome to the <strong>Nexabroad Help Desk</strong>. Looking for our <strong>AI Helpdesk for K-12</strong> or <strong>AI Helpdesk for Study Abroad</strong>? Share your institution's requirements and I'll route you to the matching specialist AI counsellor.
     </div>
     ${quickRepliesHTML}
   `;

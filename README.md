@@ -7,15 +7,15 @@ Clean, `$0/mo` static B2B website for **Nexabroad** — serving **Study-Abroad C
 ```text
 src/
 ├── index.html                  # B2B Executive Homepage + Interactive Intelligence Sandbox
-├── nexa-ai.html                # Nexa AI Agent SaaS Page + Lost Revenue Calculator + Pricing
-├── consultancies.html          # Study-Abroad Consultancy Suite (Nexa AI, SOP Studio, Training)
-├── k12.html                    # K–12 Schools (Assessment, Teacher PD, Whole-School Improvement)
+├── nexa-ai.html                # Two AI Helpdesks (K-12 & Study Abroad) + Revenue Calculator + Pricing
+├── consultancies.html          # Study-Abroad Consultancy Suite (AI Helpdesk, SOP Studio, Training)
+├── k12.html                    # K–12 Schools (AI Helpdesk for K-12, Assessment, Teacher PD, Audits)
 ├── services.html               # Professional Training (₹15k–₹50k) & Institutional Consulting (₹50k–₹1L+)
 ├── founder.html                # About Sanjay Rai
 ├── privacy-policy.html         # B2B SaaS Privacy Policy
 ├── terms-and-conditions.html   # B2B SaaS Terms & Conditions
 ├── affiliate-disclosure.html   # Partner Tools Commercial Disclosure
-├── widget.css / widget.js      # Live Nexa AI Chat Widget (connects to nexabroad-agent-api.onrender.com)
+├── widget.css / widget.js      # Nexabroad Help Desk Widget (routes to K-12 or Study-Abroad AI Counsellor)
 ├── styles/main.css             # Unified Brand Design System (#1A2B4C / #00A896 / #F8FAFC)
 ├── js/site.js                  # Navigation, Tabs, Express Trial Modal & Revenue Calculator
 ├── assets/images/              # Web-optimized logo & founder portrait
