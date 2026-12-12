@@ -337,6 +337,10 @@
   color: var(--nexa-navy);
 }
 
+[data-theme="dark"] #nexa-branding strong {
+  color: #2DD4BF;
+}
+
 /* Premium Time-Slot Cards */
 .chat-time-btn {
   display: flex;
