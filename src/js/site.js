@@ -59,7 +59,7 @@
     });
   }
 
-  // 3. Generic Tab Switcher (Audience & Intelligence Sandbox)
+  // 3. Generic Tab Switcher
   document.querySelectorAll('[data-tab-group]').forEach((group) => {
     const groupName = group.getAttribute('data-tab-group');
     const buttons = group.querySelectorAll('[data-tab-target]');
@@ -74,13 +74,6 @@
       btn.addEventListener('click', () => activate(btn.getAttribute('data-tab-target')));
     });
   });
-
-  window.selectAudienceTrack = function (track) {
-    const targetBtn = document.querySelector(`[data-tab-group="audience"] [data-tab-target="${track}"]`);
-    if (targetBtn) targetBtn.click();
-    const targetSection = document.getElementById('solutions');
-    if (targetSection) targetSection.scrollIntoView({ behavior: 'smooth' });
-  };
 
   // 4. After-Hours Lost Revenue Calculator
   const visitorsInput = document.getElementById('monthly-visitors');
@@ -123,52 +116,24 @@
     if (icon) icon.textContent = isOpen ? '-' : '+';
   });
 
-  // 7. Segregated Help Desk Request & Booking Modal (Study Abroad vs K-12)
+  // 7. Express Trial & Helpdesk Activation Modal
   const NEXA_API = 'https://nexabroad-agent-api.onrender.com/api/chat';
   let modalBackdrop = null;
   let activePlan = {
-    title: 'Selected Plan',
-    meta: '',
-    counsellor: 'K-12 AI Counsellor',
-    optionValue: '',
+    title: 'AI Helpdesk Agent — Starter SaaS',
+    meta: '14-Day Free Trial • ₹2,999/mo after trial • ₹0 Setup Fee',
   };
 
-  const TRACK_OPTIONS = {
-    'Study-Abroad AI Counsellor': [
-      'AI Helpdesk for Study Abroad — Starter SaaS (₹2,999/mo • 14-day trial)',
-      'AI Helpdesk for Study Abroad — White-Label (₹7,999/mo)',
-      'Multi-Branch Study-Abroad Helpdesk Rollout',
-      'Counsellor Workflow Mastery Pilot (₹15,000 • ₹15k–₹50k)',
-      'Consultancy Websites, Portals & CRM Consulting (₹50k–₹1L+)',
-    ],
-    'K-12 AI Counsellor': [
-      'Classroom Fluency Kit (₹299/teacher · School Plans ₹999–₹2,999/mo)',
-      'Fluency Teaching Workshop (₹7,500 Online / ₹12,500 On-site)',
-      'Teacher Fluency Programme (₹14,999 · 4 Weeks)',
-      'Classroom Fluency Audit (₹7,500 Remote / ₹12,500 On-site)',
-      'Classroom Implementation Support (₹4,999/mo)',
-      'Fluency Kickstart Entry Package (₹9,999)',
-      'Fluency Classroom Programme Package (₹24,999)',
-      'Fluency School Partnership Package (₹39,999)',
-    ],
-  };
+  const PLAN_OPTIONS = [
+    'AI Helpdesk Agent — Starter SaaS (₹2,999/mo • 14-day free trial)',
+    'AI Helpdesk Agent — Professional White-Label (₹7,999/mo • Zero Nexabroad branding)',
+    'Multi-Brand & Reseller Volume Rollout',
+  ];
 
-  function inferOptionValue(counsellor, title) {
-    if (counsellor === 'Study-Abroad AI Counsellor') {
-      if (/White-Label/i.test(title)) return TRACK_OPTIONS[counsellor][1];
-      if (/Multi-Branch/i.test(title)) return TRACK_OPTIONS[counsellor][2];
-      if (/Workshop|Mastery|Pilot/i.test(title)) return TRACK_OPTIONS[counsellor][3];
-      if (/Website|Portal|CRM/i.test(title)) return TRACK_OPTIONS[counsellor][4];
-      return TRACK_OPTIONS[counsellor][0];
-    }
-    if (/Workshop/i.test(title)) return TRACK_OPTIONS[counsellor][1];
-    if (/Teacher Fluency Programme/i.test(title)) return TRACK_OPTIONS[counsellor][2];
-    if (/Audit/i.test(title)) return TRACK_OPTIONS[counsellor][3];
-    if (/Implementation Support/i.test(title)) return TRACK_OPTIONS[counsellor][4];
-    if (/Kickstart/i.test(title)) return TRACK_OPTIONS[counsellor][5];
-    if (/Classroom Programme/i.test(title)) return TRACK_OPTIONS[counsellor][6];
-    if (/Partnership/i.test(title)) return TRACK_OPTIONS[counsellor][7];
-    return TRACK_OPTIONS[counsellor][0];
+  function inferPlanOption(title) {
+    if (/White-Label/i.test(title || '')) return PLAN_OPTIONS[1];
+    if (/Multi-Brand|Reseller|Volume|Scale/i.test(title || '')) return PLAN_OPTIONS[2];
+    return PLAN_OPTIONS[0];
   }
 
   function ensureModal() {
@@ -177,47 +142,49 @@
       <div class="nx-modal-backdrop" id="nxCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="nxModalTitle">
         <div class="nx-modal">
           <button type="button" class="nx-modal-close" id="nxModalClose" aria-label="Close modal">&times;</button>
-          <span class="pill" id="nxModalBadge">Help Desk Express Routing</span>
-          <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Request Details</h3>
+          <span class="pill" id="nxModalBadge">AI Helpdesk Agent SaaS</span>
+          <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Start Your 14-Day Trial</h3>
           <p id="nxModalMeta" style="font-size:0.88rem;color:var(--nx-teal);font-weight:700;margin-top:4px;"></p>
 
           <form id="nxActivationForm" style="margin-top:14px;">
             <div class="nx-form-group">
-              <label for="nxBuyerTrack">Selected Offering *</label>
-              <select id="nxBuyerTrack" class="nx-form-input" required></select>
+              <label for="nxBuyerTrack">Selected SaaS Tier *</label>
+              <select id="nxBuyerTrack" class="nx-form-input" required>
+                ${PLAN_OPTIONS.map((opt) => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`).join('')}
+              </select>
             </div>
             <div class="nx-form-group">
               <label for="nxBuyerName">Your Name &amp; Role *</label>
-              <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Meera Nair (Principal / Director)" />
+              <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Priya Sharma (Founder / Operations Lead)" />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerOrg" id="nxBuyerOrgLabel">Institution Name &amp; City *</label>
-              <input id="nxBuyerOrg" class="nx-form-input" type="text" required placeholder="e.g., Sunrise Public School / Horizon Overseas" />
+              <label for="nxBuyerOrg">Company / Business Name *</label>
+              <input id="nxBuyerOrg" class="nx-form-input" type="text" required placeholder="e.g., Acme Solutions Pvt Ltd" />
             </div>
             <div class="nx-form-group">
               <label for="nxBuyerContact">Work Email or WhatsApp Number *</label>
-              <input id="nxBuyerContact" class="nx-form-input" type="text" required placeholder="e.g., name@institution.com / +91 98..." />
+              <input id="nxBuyerContact" class="nx-form-input" type="text" required placeholder="e.g., priya@company.com / +91 98..." />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerSite" id="nxBuyerSiteLabel">Website / Notes (Optional)</label>
-              <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., https://institution.com or teacher count" />
+              <label for="nxBuyerSite">Company Website URL (For Knowledge Sync)</label>
+              <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., https://yourcompany.com" />
             </div>
             <button type="submit" id="nxActivationSubmit" class="btn btn-primary" style="width:100%;margin-top:18px;">
-              Route &amp; Submit Request &rarr;
+              Activate Trial Request &rarr;
             </button>
-            <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;" id="nxModalFootnote">
-              Routed directly to your dedicated specialist AI counsellor queue
+            <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;">
+              ₹0 setup fee &bull; Live on your website within 24 hours &bull; Cancel anytime
             </p>
           </form>
 
           <div id="nxActivationSuccess" style="display:none;margin-top:16px;">
             <div class="notice-box" style="margin-top:0;">
-              <strong>Routed Successfully!</strong> Your enquiry has been assigned to our <span id="nxSuccessTrackName">Specialist AI Counsellor</span>.
+              <strong>Request Received!</strong> Our onboarding desk has logged your AI Helpdesk Agent trial request.
             </div>
             <p style="font-size:0.9rem;color:var(--nx-text);margin-bottom:16px;" id="nxSuccessCopy"></p>
             <div style="display:flex;flex-direction:column;gap:10px;">
-              <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Book 15-Min Discussion Slot &rarr;</button>
-              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email Help Desk (info@nexabroad.com)</a>
+              <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Book 15-Min Onboarding Slot &rarr;</button>
+              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email Helpdesk Team (info@nexabroad.com)</a>
             </div>
           </div>
         </div>
@@ -238,17 +205,17 @@
 
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const offering = document.getElementById('nxBuyerTrack').value;
+      const tier = document.getElementById('nxBuyerTrack').value;
       const name = document.getElementById('nxBuyerName').value.trim();
       const org = document.getElementById('nxBuyerOrg').value.trim();
       const contact = document.getElementById('nxBuyerContact').value.trim();
-      const extra = document.getElementById('nxBuyerSite').value.trim() || 'Not specified';
+      const site = document.getElementById('nxBuyerSite').value.trim() || 'Not provided';
       if (!name || !org || !contact) return;
 
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Routing to Specialist...';
+      submitBtn.textContent = 'Submitting Request...';
 
-      const summary = `B2B HELP DESK ROUTING REQUEST: TargetCounsellor="${activePlan.counsellor}" | Offering="${offering}" | Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Organisation="${org}" | Contact="${contact}" | Extra="${extra}"`;
+      const summary = `SAAS HELPDESK TRIAL REQUEST: Tier="${tier}" | Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Company="${org}" | Contact="${contact}" | Website="${site}"`;
       try {
         await fetch(NEXA_API, {
           method: 'POST',
@@ -261,59 +228,36 @@
 
       form.style.display = 'none';
       successBox.style.display = 'block';
-      document.getElementById('nxSuccessTrackName').textContent = activePlan.counsellor;
       document.getElementById('nxSuccessCopy').textContent =
-        `Thank you, ${name}. Your "${offering}" enquiry for ${org} has been routed to our ${activePlan.counsellor}. Pick a 15-minute slot below or email info@nexabroad.com.`;
+        `Thank you, ${name}. Your "${tier}" request for ${org} is logged. Pick a 15-minute onboarding slot below or email info@nexabroad.com.`;
       document.getElementById('nxSuccessMailLink').href =
-        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[' + activePlan.counsellor + '] ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
+        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[SaaS Trial] ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
       document.getElementById('nxSuccessBookBtn').onclick = () => {
         modalBackdrop.classList.remove('is-open');
         if (window.openNexaBooking) {
-          window.openNexaBooking(`Route me to ${activePlan.counsellor}. I submitted a request for ${offering} (${org}, ${contact}). Please show available 15-minute briefing slots.`);
+          window.openNexaBooking(`I just submitted a trial request for ${tier} (${org}, ${contact}). Please show available 15-minute onboarding slots.`);
         }
       };
 
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Route & Submit Request';
+      submitBtn.textContent = 'Activate Trial Request';
     });
 
     return modalBackdrop;
   }
 
-  window.openPlanCheckout = function (title, meta, explicitCounsellor) {
-    const isStudyAbroad = explicitCounsellor === 'Study-Abroad AI Counsellor'
-      || (/Study Abroad|White-Label|Counsellor Mastery|Consultancy/i.test(title || '') && !/Classroom Fluency|Kickstart|Partnership/i.test(title || ''))
-      || (/consultanc/i.test(window.location.pathname) && explicitCounsellor !== 'K-12 AI Counsellor');
-
-    const counsellor = isStudyAbroad ? 'Study-Abroad AI Counsellor' : 'K-12 AI Counsellor';
-    const optionValue = inferOptionValue(counsellor, title || '');
-
+  window.openPlanCheckout = function (title, meta) {
     activePlan = {
-      title: title || (isStudyAbroad ? 'AI Helpdesk for Study Abroad' : 'Nexabroad Classroom Fluency Kit'),
-      meta: meta || (isStudyAbroad ? '14-Day Free Trial • ₹2,999/mo after trial' : 'Introductory Launch Price • Excl. GST'),
-      counsellor,
-      optionValue,
+      title: title || 'AI Helpdesk Agent — Starter SaaS',
+      meta: meta || '14-Day Free Trial • ₹2,999/mo after trial • ₹0 Setup Fee',
     };
 
     const modal = ensureModal();
-    document.getElementById('nxModalBadge').textContent = `Routed to • ${counsellor}`;
     document.getElementById('nxModalTitle').textContent = activePlan.title;
     document.getElementById('nxModalMeta').textContent = activePlan.meta;
-    document.getElementById('nxBuyerOrgLabel').textContent = isStudyAbroad ? 'Consultancy / Agency Name *' : 'School Name & City *';
-    document.getElementById('nxBuyerOrg').placeholder = isStudyAbroad ? 'e.g., Horizon Overseas Education, Hyderabad' : 'e.g., Sunrise Public School, Bengaluru';
-    document.getElementById('nxBuyerSiteLabel').textContent = isStudyAbroad ? 'Agency Website URL (Optional)' : 'Estimated English Teachers (Optional)';
-    document.getElementById('nxBuyerSite').placeholder = isStudyAbroad ? 'e.g., https://horizonoverseas.com' : 'e.g., 10 English teachers (Grades 1–10)';
-    document.getElementById('nxModalFootnote').textContent = isStudyAbroad
-      ? 'Zero setup fee • Helpdesk live in 24 hours'
-      : 'Introductory launch pricing • Excludes applicable GST & on-site travel';
 
     const trackSel = document.getElementById('nxBuyerTrack');
-    if (trackSel) {
-      trackSel.innerHTML = TRACK_OPTIONS[counsellor]
-        .map((opt) => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`)
-        .join('');
-      trackSel.value = optionValue;
-    }
+    if (trackSel) trackSel.value = inferPlanOption(activePlan.title);
 
     document.getElementById('nxActivationForm').style.display = 'block';
     document.getElementById('nxActivationSuccess').style.display = 'none';
@@ -327,6 +271,6 @@
   if (Array.isArray(window.__nxCheckoutPending)) {
     const args = window.__nxCheckoutPending;
     window.__nxCheckoutPending = null;
-    window.openPlanCheckout(args[0], args[1], args[2]);
+    window.openPlanCheckout(args[0], args[1]);
   }
 })();

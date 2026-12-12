@@ -7,22 +7,22 @@
 
   const quickRepliesHTML = `
     <div class="nexa-quick-chips" id="nexa-quick-chips">
-      <button type="button" class="nexa-chip" data-chip="Route me to the Study-Abroad AI Counsellor. I want to explore the AI Helpdesk for Study Abroad (\u20B92,999/mo) or Counsellor Training.">Study Abroad (\u20B92,999/mo)</button>
-      <button type="button" class="nexa-chip" data-chip="Route me to the K-12 AI Counsellor. I want to explore Classroom Oral Fluency (Fluency Kit \u20B9299/mo, \u20B97,500 Workshop/Audit, or School Packages).">K-12 Schools (\u20B9299/mo+)</button>
-      <button type="button" class="nexa-chip" data-chip="I am not sure which track fits best—please help identify whether we need Study-Abroad or K-12 solutions and connect me to the right specialist.">Help Me Choose Track</button>
-      <button type="button" class="nexa-chip" data-chip="Please route me to the matching specialist AI counsellor to book a 15-minute walkthrough.">Book 15-Min Walkthrough</button>
+      <button type="button" class="nexa-chip" data-chip="Show me how the Nexa AI Helpdesk Agent works on a company website.">How Helpdesk Works</button>
+      <button type="button" class="nexa-chip" data-chip="Compare Starter SaaS (\u20B92,999/mo, 14-day free trial) vs Brand-Owned White-Label (\u20B97,999/mo).">Pricing (\u20B92,999/mo)</button>
+      <button type="button" class="nexa-chip" data-chip="Explain the 24-hour setup with our company brochures and Google Calendar Meet booking.">24-Hr Setup</button>
+      <button type="button" class="nexa-chip" data-chip="I want to book a 15-minute live walkthrough of the Nexa AI Helpdesk Agent.">Book Live Demo</button>
     </div>
   `;
 
   const widgetHTML = `
     <div id="nexa-widget-container">
-      <div id="nexa-teaser">Nexabroad Help Desk \u2022 Study Abroad or K-12 \uD83D\uDC4B</div>
+      <div id="nexa-teaser">Nexa AI Helpdesk Agent \u2022 \u20B92,999/mo (14-Day Trial) \uD83D\uDC4B</div>
       
       <button id="nexa-chat-button" aria-label="Open Nexa Help Desk">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
       </button>
 
-      <div id="nexa-chat-window" role="dialog" aria-label="Nexa Help Desk">
+      <div id="nexa-chat-window" role="dialog" aria-label="Nexa AI Helpdesk Agent">
         <div id="nexa-chat-header">
           <div class="nexa-header-info">
             <div class="nexa-avatar-container">
@@ -30,8 +30,8 @@
               <span class="nexa-status-dot"></span>
             </div>
             <div>
-              <h3>Nexa Help Desk</h3>
-              <p>Routes to Study-Abroad or K-12 AI Counsellor</p>
+              <h3>Nexa AI Helpdesk</h3>
+              <p>24/7 Website Support &amp; Meet Booking SaaS</p>
             </div>
           </div>
           <div style="display:flex; gap:8px;">
@@ -46,13 +46,13 @@
         
         <div id="nexa-chat-body">
           <div class="nexa-message bot">
-            Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution type and goal, and I will route you cleanly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
+            Welcome to <strong>Nexabroad</strong>. Ask about our flagship <strong>AI Helpdesk Agent SaaS (\u20B92,999/mo, 14-day free trial)</strong>, knowledge base grounding, or book a 15-minute live walkthrough.
           </div>
           ${quickRepliesHTML}
         </div>
         
         <div id="nexa-chat-input-area">
-          <input type="text" id="nexa-chat-input" placeholder="Consultancy or school requirements..." autocomplete="off">
+          <input type="text" id="nexa-chat-input" placeholder="Ask about AI Helpdesk pricing or setup..." autocomplete="off">
           <button id="nexa-send-btn" aria-label="Send message">
              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </button>
@@ -76,7 +76,7 @@
 
   const initialGreeting = `
     <div class="nexa-message bot">
-      Welcome to the <strong>Nexabroad Help Desk</strong>. Share your institution type and goal, and I will route you cleanly to our <strong>Study-Abroad AI Counsellor</strong> or <strong>K-12 AI Counsellor</strong>.
+      Welcome to <strong>Nexabroad</strong>. Ask about our flagship <strong>AI Helpdesk Agent SaaS (\u20B92,999/mo, 14-day free trial)</strong>, knowledge base grounding, or book a 15-minute live walkthrough.
     </div>
     ${quickRepliesHTML}
   `;
@@ -157,7 +157,7 @@
     const slowTimer = setTimeout(() => {
       const typingDiv = document.getElementById('nexa-typing-indicator');
       if (typingDiv) {
-        typingDiv.innerHTML = '<small style="color:var(--nexa-text);font-size:12px;">Connecting to specialist counsellor...</small>';
+        typingDiv.innerHTML = '<small style="color:var(--nexa-text);font-size:12px;">Connecting to Nexa AI Helpdesk...</small>';
       }
     }, 4000);
 
@@ -232,7 +232,7 @@
       chatWindow.style.display = 'flex';
       const prompt = (typeof contextPrompt === 'string' && contextPrompt.trim())
         ? contextPrompt.trim()
-        : "Route me to the appropriate specialist AI counsellor (Study-Abroad or K-12) and show available 15-minute briefing slots.";
+        : "I would like a 15-minute live demo of the Nexa AI Helpdesk Agent. Please show available slots.";
       setTimeout(() => sendMessage(prompt), 300);
     }
   };
