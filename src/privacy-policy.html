@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy | Nexabroad</title>
-  <meta name="description" content="B2B AI Agent SaaS privacy policy for Nexabroad, including Client Data Processing for subscribed organisations." />
+  <title>Privacy Policy | NexaAbroad</title>
+  <meta name="description" content="B2B SaaS privacy policy for NexaAbroad covering Study Abroad Consultancy Partner Excel sheets, Student 8-field intake records, and counselor handoff alerts." />
   <link rel="canonical" href="https://nexabroad.com/privacy-policy.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,22 +13,21 @@
     (function(){try{var t=localStorage.getItem('nexabroad_theme');if(!t){var m=document.cookie.match(/(?:^|; )nexabroad_theme=([^;]+)/);t=m?decodeURIComponent(m[1]):'';}if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){t='dark';}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){}})();
   </script>
   <link rel="stylesheet" href="./styles/main.css" />
-  <link rel="stylesheet" href="./widget.css" />
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./index.html" class="brand-link" aria-label="Nexabroad Home"><img src="./assets/images/logo-nexabroad.png" alt="Nexabroad" /></a>
+      <a href="./index.html" class="brand-link" aria-label="NexaAbroad Home"><img src="./assets/images/logo-nexabroad.png" alt="NexaAbroad" /></a>
       <nav class="nav-desktop" aria-label="Primary Navigation">
         <a href="./index.html" class="nav-link">Home</a>
-        <a href="./nexa-ai.html" class="nav-link">AI Helpdesk Agent</a>
-        <a href="./index.html#pricing" class="nav-link">Pricing</a>
+        <a href="./index.html#workflow" class="nav-link">How It Works</a>
+        <a href="./index.html#outputs" class="nav-link">Dual Outputs</a>
         <a href="./founder.html" class="nav-link">Founder</a>
       </nav>
       <div class="header-cta-group">
         <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Toggle colour theme"></button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="window.openNexaBooking()">Book a Demo</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="window.openAgencyModal('Request Agency Access', 'Pure B2B SaaS • Study Abroad Consultancies')">Request Early Access</button>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -37,9 +36,9 @@
     <div class="mobile-drawer" id="mobileDrawer">
       <div class="mobile-drawer-group">
         <a href="./index.html">Home</a>
-        <a href="./nexa-ai.html">AI Helpdesk Agent</a>
-        <a href="./index.html#pricing">SaaS Pricing</a>
-        <a href="./founder.html">About Sanjay Rai</a>
+        <a href="./index.html#workflow">3-Step Workflow</a>
+        <a href="./index.html#outputs">Dual Output Preview</a>
+        <a href="./founder.html">About the Founder</a>
       </div>
     </div>
   </header>
@@ -47,9 +46,9 @@
   <main>
     <section class="page-hero">
       <div class="container">
-        <span class="eyebrow-dark">B2B SaaS Data Policy</span>
+        <span class="eyebrow-dark">Pure B2B Data Policy</span>
         <h1>Privacy Policy</h1>
-        <p><strong>Effective Date:</strong> November 30, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 13, 2026</p>
+        <p><strong>Effective Date:</strong> November 30, 2026 &nbsp;|&nbsp; <strong>Last Updated:</strong> December 15, 2026</p>
       </div>
     </section>
 
@@ -57,66 +56,27 @@
       <div class="container">
         <article class="legal-card">
           <div class="notice-box">
-            This Privacy Policy explains how Nexabroad handles information for business customers, authorised users, website visitors, and Client Data processed through our AI agent SaaS products.
+            NexaAbroad operates exclusively as a B2B SaaS platform for Study Abroad Consultancies. There is no B2C consumer marketplace competing for your agency's leads.
           </div>
 
-          <h2>1. Scope and Controller Details</h2>
-          <p>This policy applies to Nexabroad websites, SaaS AI agents (including the Nexa AI Helpdesk Agent), and related customer support. It does not replace a customer's own privacy notice for end-users whose data the customer collects.</p>
-          <p>For account, billing, website, support, and business contact information, Nexabroad acts as the organisation responsible for deciding how that information is used. For Client Data submitted through a deployed SaaS agent, the subscribing business determines the purposes and means of processing, and Nexabroad acts as a service provider or processor on the customer's documented instructions.</p>
+          <h2>1. Scope &amp; Processor Role</h2>
+          <p>For Agency Admin billing and account records, NexaAbroad acts as data controller. For Client Data—including uploaded Partner University Excel sheets, counselor contact details, 8-field student intake submissions, and generated Output A/B reports stored per isolated <code>agency_id</code>—the subscribing consultancy controls the data and NexaAbroad processes it strictly on the agency's behalf.</p>
 
-          <h2>2. Information We Collect</h2>
-          <h3>Business and account information</h3>
+          <h2>2. Information Collected</h2>
           <ul>
-            <li>Company name, contact name, work email, phone number, website URL, and business address.</li>
-            <li>Account credentials, authorised-user details, subscription, billing, and support records.</li>
-            <li>Messages, scheduled meeting details, and communications with us.</li>
-          </ul>
-          <h3>Service and technical information</h3>
-          <ul>
-            <li>IP address, browser, device, operating system, pages visited, timestamps, approximate location, and referring source.</li>
-            <li>Usage events, feature interactions, error logs, security signals, and configuration data needed to run the SaaS platform.</li>
-          </ul>
-          <h3>Client Data submitted by customers</h3>
-          <p>Customers may configure knowledge bases and collect visitor lead details, contact information, chat transcripts, and calendar booking records through the AI Helpdesk Agent. The customer controls this Client Data and is responsible for providing appropriate notices and permissions.</p>
-
-          <h2>3. How We Use Information</h2>
-          <ul>
-            <li>Provide, secure, host, support, maintain, and improve our AI agent SaaS products.</li>
-            <li>Create and manage accounts, trials, subscriptions, invoices, and support requests.</li>
-            <li>Process Client Data strictly on the customer's instructions to deliver live Q&amp;A and calendar booking workflows.</li>
-            <li>Detect abuse, prevent fraud, troubleshoot incidents, maintain availability, and protect systems.</li>
-            <li>Comply with legal obligations and enforce agreements.</li>
+            <li><strong>Agency Account &amp; Configuration Data:</strong> Agency Admin account credentials, uploaded Partner University tables (including Commission Tiers and entry thresholds), and designated counselor names with WhatsApp/email alert contacts.</li>
+            <li><strong>Student 8-Field Intake Submissions:</strong> Name, phone/WhatsApp, target country, highest qualification, percentage/CGPA, year of passing, backlogs, and English test status/budget entered via an agency's QR code or public link.</li>
+            <li><strong>Technical Logs:</strong> Standard server access and security logs needed to operate our cloud services safely.</li>
           </ul>
 
-          <h2>4. Legal Bases and Customer Instructions</h2>
-          <p>We process business information to perform contracts, respond to trial or demo requests, pursue legitimate security and operational interests, comply with law, or with consent. Customers are responsible for their lawful basis and privacy notices to website visitors interacting with their embedded AI agent.</p>
+          <h2>3. Strict Confidentiality of Partner Lists &amp; Private Links</h2>
+          <p>Partner university agreements and Commission Tiers uploaded by an agency are isolated by <code>agency_id</code> in PostgreSQL and never shared across competing consultancies or surfaced to students in Output A. Output A and Output B reports use unguessable private token URLs and require human review before formal counseling.</p>
 
-          <h2>5. Client Data Processing</h2>
-          <p>For Client Data, Nexabroad processes information only to provide, secure, and support the contracted SaaS product or as required by law, applying reasonable confidentiality and access controls. Customers must not upload unnecessary sensitive personal categories without lawful basis and human oversight.</p>
+          <h2>4. No Competing B2C Use</h2>
+          <p>NexaAbroad never markets to, contacts independently, or sells student inquiry data submitted through an agency's QR or intake URL. Upon Admin assignment (the hard cutoff), delivery passes cleanly to the designated counselor via WhatsApp/email webhook.</p>
 
-          <h2>6. AI Agents and Automated Processing</h2>
-          <p>AI agents generate responses, classify visitor intent, capture lead details, and assist with scheduling. AI output may occasionally be incomplete or require verification. Customers should provide appropriate human oversight for high-impact commercial, legal, or contractual commitments.</p>
-
-          <h2>7. Sharing and Subprocessors</h2>
-          <p>We may use cloud hosting, database, AI inference, calendar API, security, and payment subprocessors needed to operate the platform. We do not sell Client Data.</p>
-
-          <h2>8. Cookies and Similar Technologies</h2>
-          <p>We may use essential cookies, theme preference storage, and security technologies to operate the website reliably.</p>
-
-          <h2>9. Retention and Deletion</h2>
-          <p>We retain account and billing records as needed for active subscriptions and legal obligations. Client Data is retained according to customer instructions and deleted or returned upon request subject to backup retention cycles.</p>
-
-          <h2>10. Security and Incident Response</h2>
-          <p>We apply access controls, TLS encryption in transit, restricted administrative access, and software maintenance. Where applicable, we notify affected customers of confirmed security incidents involving Client Data without undue delay.</p>
-
-          <h2>11. International Transfers</h2>
-          <p>Cloud infrastructure and AI subprocessors may operate in jurisdictions outside the country of collection using appropriate contractual and technical safeguards.</p>
-
-          <h2>12. Rights and Requests</h2>
-          <p>Individuals wishing to access, correct, or delete personal data collected by a customer's embedded widget should contact that customer directly. Requests concerning account data controlled by Nexabroad can be sent to us.</p>
-
-          <h2>13. Policy Updates &amp; Contact</h2>
-          <p>We may update this policy as our SaaS products evolve. Questions or privacy requests may be sent to <a href="mailto:info@nexabroad.com">info@nexabroad.com</a> or <a href="mailto:support@nexabroad.com">support@nexabroad.com</a>.</p>
+          <h2>5. Security, Retention &amp; Contact</h2>
+          <p>Data is encrypted in transit (HTTPS) and governed under strict access controls. Consultancies manage ongoing student records inside their own CRM and may request tenant export or deletion via <a href="mailto:info@nexabroad.com">info@nexabroad.com</a> or <a href="mailto:support@nexabroad.com">support@nexabroad.com</a>.</p>
         </article>
       </div>
     </section>
@@ -125,18 +85,15 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><img src="./assets/images/logo-nexabroad.png" alt="Nexabroad" /><p style="font-size:0.86rem;">Cheap &amp; Best B2B AI Agent SaaS Products.</p></div>
-        <div class="footer-col"><h4>Product</h4><a href="./nexa-ai.html">AI Helpdesk Agent</a><a href="./index.html#pricing">SaaS Pricing</a></div>
-        <div class="footer-col"><h4>Company</h4><a href="./index.html">Home</a><a href="./founder.html">Founder</a></div>
-        <div class="footer-col"><h4>Contact</h4><a href="mailto:info@nexabroad.com">info@nexabroad.com</a><a href="mailto:sanjay@nexabroad.com">sanjay@nexabroad.com</a><a href="mailto:support@nexabroad.com">support@nexabroad.com</a></div>
+        <div class="footer-brand"><img src="./assets/images/logo-nexabroad.png" alt="NexaAbroad" /><p style="font-size:0.86rem;">Pure B2B SaaS for Study Abroad Consultancies.</p></div>
+        <div class="footer-col"><h4>Product</h4><a href="./index.html#workflow">3-Step Workflow</a><a href="./index.html#outputs">Output A vs. Output B</a></div>
+        <div class="footer-col"><h4>Contact</h4><a href="./founder.html">Founder</a><a href="mailto:info@nexabroad.com">info@nexabroad.com</a><a href="mailto:support@nexabroad.com">support@nexabroad.com</a></div>
         <div class="footer-col"><h4>Legal</h4><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms-and-conditions.html">Terms &amp; Conditions</a><a href="./affiliate-disclosure.html">Affiliate Disclosure</a></div>
       </div>
-      <div class="footer-bottom"><span>&copy; 2026 Nexabroad. All rights reserved.</span><span>Cheap &amp; Best AI Agent SaaS Products.</span></div>
+      <div class="footer-bottom"><span>&copy; 2026 NexaAbroad. All rights reserved.</span><span>Pure B2B SaaS for Study Abroad Consultancies.</span></div>
     </div>
   </footer>
 
-  <script>window.openNexaChat=window.openNexaChat||function(m){window.__nexaOpenPending=m||true;};window.openNexaBooking=window.openNexaBooking||function(m){window.__nexaBookingPending=m||true;};</script>
   <script src="./js/site.js" defer></script>
-  <script src="./widget.js" defer></script>
 </body>
 </html>

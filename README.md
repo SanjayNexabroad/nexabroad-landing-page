@@ -1,22 +1,20 @@
-# Nexabroad Corporate Website (`nexabroad.com`)
+# NexaAbroad Landing Page (`nexabroad.com`)
 
-Clean, `$0/mo` static B2B SaaS website for **Nexabroad** — **Cheap & Best AI Agent SaaS Products**, featuring our flagship **AI Helpdesk Agent**.
+Clean, `$0/mo` static B2B SaaS landing page for **NexaAbroad** — an AI-powered **Student Gap Analyzer & Counselor Cheat Sheet** built exclusively for Study Abroad Consultancies, featuring strict CRM handoff cutoff.
 
 ## Folder Structure
 
 ```text
 src/
-├── index.html                  # Flagship SaaS Homepage (Value Comparison, AI Helpdesk Agent, Pricing, FAQ)
-├── nexa-ai.html                # AI Helpdesk Agent Architecture, Lead Calculator & SaaS Tiers
-├── founder.html                # About Sanjay Rai (Enterprise IT & SaaS Architecture)
-├── privacy-policy.html         # B2B SaaS Privacy Policy
-├── terms-and-conditions.html   # B2B SaaS Terms & Conditions
+├── index.html                  # Flagship B2B Landing Page (Dual Output A/B Preview, 3-Step Workflow, Strict Cutoff)
+├── founder.html                # About Sanjay Rai
+├── privacy-policy.html         # Pure B2B SaaS Privacy Policy
+├── terms-and-conditions.html   # Pure B2B SaaS Terms & Conditions
 ├── affiliate-disclosure.html   # Commercial Disclosure
-├── widget.css / widget.js      # Live Nexa AI Helpdesk Chat Widget (nexabroad-agent-api.onrender.com)
-├── styles/main.css             # Unified Brand Design System (#1A2B4C / #00A896 / #F8FAFC)
-├── js/site.js                  # Navigation, Express 14-Day Trial Modal & Revenue Calculator
-├── assets/images/              # Web-optimized logo & founder portrait
-├── .htaccess / _redirects      # 301 redirects for legacy/retired URLs (Hostinger & Render)
+├── styles/main.css             # Clean Brand Design System (#1A2B4C / #00A896 / #F8FAFC)
+├── js/site.js                  # Dark/Light Theme, Interactive Dual-Output Tabs, FAQ & Early Access Modal
+├── assets/images/              # Logo & founder portrait
+├── .htaccess / _redirects      # 301 redirects for retired routes (Hostinger & Render)
 └── sitemap.xml / robots.txt
 ```
 

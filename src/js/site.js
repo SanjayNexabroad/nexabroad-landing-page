@@ -1,6 +1,6 @@
-/* Nexabroad B2B Site Interactions, Theme Engine, and Live Benchmark Feed */
+/* NexaAbroad B2B Site Interactions, Theme Engine, Dual-Output Tabs & Agency Onboarding Request Modal */
 (function () {
-  // 1. Dark / Light Theme Engine (syncs localStorage + nexabroad_theme cookie)
+  // 1. Dark / Light Theme Engine
   const sunIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
   const moonIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
@@ -43,7 +43,7 @@
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
 
-  // 2. Mobile Navigation Drawer
+  // 2. Mobile Drawer
   const menuBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   if (menuBtn && mobileDrawer) {
@@ -59,7 +59,7 @@
     });
   }
 
-  // 3. Generic Tab Switcher
+  // 3. Interactive Dual-Output & Workflow Tab Switcher
   document.querySelectorAll('[data-tab-group]').forEach((group) => {
     const groupName = group.getAttribute('data-tab-group');
     const buttons = group.querySelectorAll('[data-tab-target]');
@@ -75,36 +75,7 @@
     });
   });
 
-  // 4. After-Hours Lost Revenue Calculator
-  const visitorsInput = document.getElementById('monthly-visitors');
-  const feeInput = document.getElementById('average-fee');
-  const visitorsOut = document.getElementById('monthly-visitors-value');
-  const feeOut = document.getElementById('average-fee-value');
-  const revOut = document.getElementById('lost-revenue-value');
-
-  if (visitorsInput && feeInput && visitorsOut && feeOut && revOut) {
-    const inr = new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    });
-
-    function updateCalc() {
-      const visitors = Number(visitorsInput.value);
-      const fee = Number(feeInput.value);
-      const missedLeads = visitors * 0.02;
-      const lost = missedLeads * fee;
-      visitorsOut.textContent = visitors.toLocaleString('en-IN');
-      feeOut.textContent = inr.format(fee);
-      revOut.textContent = inr.format(lost);
-    }
-
-    visitorsInput.addEventListener('input', updateCalc);
-    feeInput.addEventListener('input', updateCalc);
-    updateCalc();
-  }
-
-  // 6. B2B Buyer FAQ Accordion
+  // 4. B2B FAQ Accordion
   document.addEventListener('click', (e) => {
     const qBtn = e.target.closest('.faq-q');
     if (!qBtn) return;
@@ -116,161 +87,109 @@
     if (icon) icon.textContent = isOpen ? '-' : '+';
   });
 
-  // 7. Express Trial & Helpdesk Activation Modal
-  const NEXA_API = 'https://nexabroad-agent-api.onrender.com/api/chat';
+  // 5. Agency Onboarding / Demo Request Modal
   let modalBackdrop = null;
-  let activePlan = {
-    title: 'AI Helpdesk Agent — Starter SaaS',
-    meta: '14-Day Free Trial • ₹2,999/mo after trial • ₹0 Setup Fee',
-  };
-
-  const PLAN_OPTIONS = [
-    'AI Helpdesk Agent — Starter SaaS (₹2,999/mo • 14-day free trial)',
-    'AI Helpdesk Agent — Professional White-Label (₹7,999/mo • Zero Nexabroad branding)',
-    'Multi-Brand & Reseller Volume Rollout',
-  ];
-
-  function inferPlanOption(title) {
-    if (/White-Label/i.test(title || '')) return PLAN_OPTIONS[1];
-    if (/Multi-Brand|Reseller|Volume|Scale/i.test(title || '')) return PLAN_OPTIONS[2];
-    return PLAN_OPTIONS[0];
-  }
 
   function ensureModal() {
     if (modalBackdrop) return modalBackdrop;
     const html = `
-      <div class="nx-modal-backdrop" id="nxCheckoutModal" role="dialog" aria-modal="true" aria-labelledby="nxModalTitle">
+      <div class="nx-modal-backdrop" id="nxAgencyModal" role="dialog" aria-modal="true" aria-labelledby="nxModalTitle">
         <div class="nx-modal">
           <button type="button" class="nx-modal-close" id="nxModalClose" aria-label="Close modal">&times;</button>
-          <span class="pill" id="nxModalBadge">AI Helpdesk Agent SaaS</span>
-          <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Start Your 14-Day Trial</h3>
+          <span class="pill">Pure B2B &bull; Study Abroad Consultancies</span>
+          <h3 id="nxModalTitle" style="margin-top:10px;font-size:1.35rem;">Request Agency Access</h3>
           <p id="nxModalMeta" style="font-size:0.88rem;color:var(--nx-teal);font-weight:700;margin-top:4px;"></p>
 
-          <form id="nxActivationForm" style="margin-top:14px;">
+          <form id="nxAgencyForm" style="margin-top:14px;">
             <div class="nx-form-group">
-              <label for="nxBuyerTrack">Selected SaaS Tier *</label>
-              <select id="nxBuyerTrack" class="nx-form-input" required>
-                ${PLAN_OPTIONS.map((opt) => `<option value="${opt.replace(/"/g, '&quot;')}">${opt}</option>`).join('')}
-              </select>
+              <label for="nxAdminName">Your Name &amp; Role *</label>
+              <input id="nxAdminName" class="nx-form-input" type="text" required placeholder="e.g., Arjun Mehta (Director)" />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerName">Your Name &amp; Role *</label>
-              <input id="nxBuyerName" class="nx-form-input" type="text" required placeholder="e.g., Priya Sharma (Founder / Operations Lead)" />
+              <label for="nxAgencyName">Consultancy Name &amp; City *</label>
+              <input id="nxAgencyName" class="nx-form-input" type="text" required placeholder="e.g., Meridian Overseas, Hyderabad" />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerOrg">Company / Business Name *</label>
-              <input id="nxBuyerOrg" class="nx-form-input" type="text" required placeholder="e.g., Acme Solutions Pvt Ltd" />
+              <label for="nxAgencyContact">Work Email or WhatsApp Number *</label>
+              <input id="nxAgencyContact" class="nx-form-input" type="text" required placeholder="e.g., arjun@meridianedu.in / +91 98..." />
             </div>
             <div class="nx-form-group">
-              <label for="nxBuyerContact">Work Email or WhatsApp Number *</label>
-              <input id="nxBuyerContact" class="nx-form-input" type="text" required placeholder="e.g., priya@company.com / +91 98..." />
+              <label for="nxAgencyVolume">Monthly Student Inquiries &amp; CRM Used (Optional)</label>
+              <input id="nxAgencyVolume" class="nx-form-input" type="text" placeholder="e.g., 250 leads/mo &bull; Zoho / LeadSquared / Excel" />
             </div>
-            <div class="nx-form-group">
-              <label for="nxBuyerSite">Company Website URL (For Knowledge Sync)</label>
-              <input id="nxBuyerSite" class="nx-form-input" type="text" placeholder="e.g., https://yourcompany.com" />
-            </div>
-            <button type="submit" id="nxActivationSubmit" class="btn btn-primary" style="width:100%;margin-top:18px;">
-              Activate Trial Request &rarr;
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:18px;">
+              Prepare Onboarding Request &rarr;
             </button>
             <p style="font-size:0.75rem;color:var(--nx-muted);text-align:center;margin-top:10px;">
-              ₹0 setup fee &bull; Live on your website within 24 hours &bull; Cancel anytime
+              5-minute agency onboarding &bull; Only 1 Admin login per client
             </p>
           </form>
 
-          <div id="nxActivationSuccess" style="display:none;margin-top:16px;">
+          <div id="nxAgencySuccess" style="display:none;margin-top:16px;">
             <div class="notice-box" style="margin-top:0;">
-              <strong>Request Received!</strong> Our onboarding desk has logged your AI Helpdesk Agent trial request.
+              <strong>Request Ready!</strong> Click below to send directly via email or copy your brief for WhatsApp/founder follow-up.
             </div>
-            <p style="font-size:0.9rem;color:var(--nx-text);margin-bottom:16px;" id="nxSuccessCopy"></p>
+            <p style="font-size:0.88rem;color:var(--nx-text);margin-bottom:14px;" id="nxSuccessSummary"></p>
             <div style="display:flex;flex-direction:column;gap:10px;">
-              <button type="button" class="btn btn-primary" id="nxSuccessBookBtn">Book 15-Min Onboarding Slot &rarr;</button>
-              <a id="nxSuccessMailLink" href="mailto:info@nexabroad.com" class="btn btn-outline-navy">Email Helpdesk Team (info@nexabroad.com)</a>
+              <a id="nxMailBtn" href="mailto:info@nexabroad.com" class="btn btn-primary">Send Request to info@nexabroad.com &rarr;</a>
+              <button type="button" id="nxCopyBriefBtn" class="btn btn-outline-navy">Copy Details to Clipboard</button>
             </div>
           </div>
         </div>
       </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
-    modalBackdrop = document.getElementById('nxCheckoutModal');
+    modalBackdrop = document.getElementById('nxAgencyModal');
 
-    document.getElementById('nxModalClose').addEventListener('click', () => {
-      modalBackdrop.classList.remove('is-open');
-    });
+    document.getElementById('nxModalClose').addEventListener('click', () => modalBackdrop.classList.remove('is-open'));
     modalBackdrop.addEventListener('click', (ev) => {
       if (ev.target === modalBackdrop) modalBackdrop.classList.remove('is-open');
     });
 
-    const form = document.getElementById('nxActivationForm');
-    const successBox = document.getElementById('nxActivationSuccess');
-    const submitBtn = document.getElementById('nxActivationSubmit');
+    const form = document.getElementById('nxAgencyForm');
+    const successBox = document.getElementById('nxAgencySuccess');
 
-    form.addEventListener('submit', async (ev) => {
+    form.addEventListener('submit', (ev) => {
       ev.preventDefault();
-      const tier = document.getElementById('nxBuyerTrack').value;
-      const name = document.getElementById('nxBuyerName').value.trim();
-      const org = document.getElementById('nxBuyerOrg').value.trim();
-      const contact = document.getElementById('nxBuyerContact').value.trim();
-      const site = document.getElementById('nxBuyerSite').value.trim() || 'Not provided';
-      if (!name || !org || !contact) return;
+      const name = document.getElementById('nxAdminName').value.trim();
+      const agency = document.getElementById('nxAgencyName').value.trim();
+      const contact = document.getElementById('nxAgencyContact').value.trim();
+      const volume = document.getElementById('nxAgencyVolume').value.trim() || 'Not specified';
+      if (!name || !agency || !contact) return;
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Submitting Request...';
-
-      const summary = `SAAS HELPDESK TRIAL REQUEST: Tier="${tier}" | Plan="${activePlan.title}" (${activePlan.meta}) | Name="${name}" | Company="${org}" | Contact="${contact}" | Website="${site}"`;
-      try {
-        await fetch(NEXA_API, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: summary, history: [] }),
-        });
-      } catch (_) {
-        // Fallback mailto link remains available below
-      }
-
-      form.style.display = 'none';
-      successBox.style.display = 'block';
-      document.getElementById('nxSuccessCopy').textContent =
-        `Thank you, ${name}. Your "${tier}" request for ${org} is logged. Pick a 15-minute onboarding slot below or email info@nexabroad.com.`;
-      document.getElementById('nxSuccessMailLink').href =
-        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[SaaS Trial] ' + activePlan.title + ' - ' + org)}&body=${encodeURIComponent(summary)}`;
-      document.getElementById('nxSuccessBookBtn').onclick = () => {
-        modalBackdrop.classList.remove('is-open');
-        if (window.openNexaBooking) {
-          window.openNexaBooking(`I just submitted a trial request for ${tier} (${org}, ${contact}). Please show available 15-minute onboarding slots.`);
+      const summary = `NexaAbroad B2B Agency Request\nName: ${name}\nConsultancy: ${agency}\nContact: ${contact}\nVolume & CRM: ${volume}`;
+      document.getElementById('nxSuccessSummary').textContent =
+        `${agency} (${name}) — ready to send to our onboarding team at info@nexabroad.com.`;
+      document.getElementById('nxMailBtn').href =
+        `mailto:info@nexabroad.com?subject=${encodeURIComponent('[NexaAbroad Agency Demo] ' + agency)}&body=${encodeURIComponent(summary)}`;
+      document.getElementById('nxCopyBriefBtn').onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(summary);
+          document.getElementById('nxCopyBriefBtn').textContent = 'Copied!';
+        } catch (_) {
+          document.getElementById('nxCopyBriefBtn').textContent = 'Copy manually from email link';
         }
       };
 
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Activate Trial Request';
+      form.style.display = 'none';
+      successBox.style.display = 'block';
     });
 
     return modalBackdrop;
   }
 
-  window.openPlanCheckout = function (title, meta) {
-    activePlan = {
-      title: title || 'AI Helpdesk Agent — Starter SaaS',
-      meta: meta || '14-Day Free Trial • ₹2,999/mo after trial • ₹0 Setup Fee',
-    };
-
+  window.openAgencyModal = function (title, meta) {
     const modal = ensureModal();
-    document.getElementById('nxModalTitle').textContent = activePlan.title;
-    document.getElementById('nxModalMeta').textContent = activePlan.meta;
-
-    const trackSel = document.getElementById('nxBuyerTrack');
-    if (trackSel) trackSel.value = inferPlanOption(activePlan.title);
-
-    document.getElementById('nxActivationForm').style.display = 'block';
-    document.getElementById('nxActivationSuccess').style.display = 'none';
+    document.getElementById('nxModalTitle').textContent = title || 'Request NexaAbroad Agency Demo';
+    document.getElementById('nxModalMeta').textContent =
+      meta || 'Student Gap Analyzer & Counselor Cheat Sheet • 1 Admin Login • Strict Cutoff';
+    document.getElementById('nxAgencyForm').style.display = 'block';
+    document.getElementById('nxAgencySuccess').style.display = 'none';
+    const copyBtn = document.getElementById('nxCopyBriefBtn');
+    if (copyBtn) copyBtn.textContent = 'Copy Details to Clipboard';
     modal.classList.add('is-open');
     setTimeout(() => {
-      const nameInput = document.getElementById('nxBuyerName');
+      const nameInput = document.getElementById('nxAdminName');
       if (nameInput) nameInput.focus();
     }, 80);
   };
-
-  if (Array.isArray(window.__nxCheckoutPending)) {
-    const args = window.__nxCheckoutPending;
-    window.__nxCheckoutPending = null;
-    window.openPlanCheckout(args[0], args[1]);
-  }
 })();
